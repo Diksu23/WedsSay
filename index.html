@@ -651,6 +651,11 @@ $("#p-form").addEventListener("submit",async e=>{
     st.textContent="Pesanan belum terkirim ("+err.message+"). Coba lagi atau pesan lewat WhatsApp.";
   }
 }else{
+    window.open(waUrl(txt),"_blank","noopener");
+    st.textContent="Data pesanan sudah disiapkan di WhatsApp. Tekan kirim di sana untuk menyelesaikan.";
+  }
+});
+
 /* Menu aktif + sapaan awal */
 /* Animasi tambahan */
 const prog=$("#prog");
