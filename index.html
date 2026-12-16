@@ -636,7 +636,7 @@ $("#p-form").addEventListener("submit",async e=>{
   const txt=`Halo ${CONFIG.brand}, saya ingin memesan undangan digital dengan data berikut:\n\nNama pemesan: ${f.nama}\nNomor WhatsApp: ${f.wa}\nTema: ${t.nama}\nMasa aktif: ${d.label}\nTotal harga: ${rp(harga(t,d))}\nTanggal acara: ${tglAcara}\nCatatan: ${f.catatan||"-"}\n\nMohon konfirmasi pesanan saya. Terima kasih.`;
   if(CONFIG.formEndpoint){
   st.textContent="Mengirim pesanan...";
- try{
+  try{
     const r=await fetch(CONFIG.formEndpoint,{
       method:"POST",
       headers:{"Content-Type":"text/plain;charset=utf-8"},
@@ -651,7 +651,6 @@ $("#p-form").addEventListener("submit",async e=>{
     st.textContent="Pesanan belum terkirim ("+err.message+"). Coba lagi atau pesan lewat WhatsApp.";
   }
 }else{
-
 /* Menu aktif + sapaan awal */
 /* Animasi tambahan */
 const prog=$("#prog");
