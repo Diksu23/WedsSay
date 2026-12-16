@@ -635,22 +635,11 @@ $("#p-form").addEventListener("submit",async e=>{
   const tglAcara=new Date(f.tanggal+"T00:00:00").toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
   const txt=`Halo ${CONFIG.brand}, saya ingin memesan undangan digital dengan data berikut:\n\nNama pemesan: ${f.nama}\nNomor WhatsApp: ${f.wa}\nTema: ${t.nama}\nMasa aktif: ${d.label}\nTotal harga: ${rp(harga(t,d))}\nTanggal acara: ${tglAcara}\nCatatan: ${f.catatan||"-"}\n\nMohon konfirmasi pesanan saya. Terima kasih.`;
   if(CONFIG.formEndpoint){
-  st.textContent="Mengirim pesanan...";
-  try{
-    const r=await fetch(CONFIG.formEndpoint,{
-      method:"POST",
-      headers:{"Content-Type":"text/plain;charset=utf-8"},
-      body:JSON.stringify({...f,action:"order",tema:t.nama,durasi:d.label,harga:harga(t,d)})
-    });
-    const j=await r.json();
-    if(!j.ok)throw new Error(j.error||"Gagal");
-    st.textContent="Pesanan terkirim. Kami akan menghubungi Anda lewat WhatsApp.";
-    e.target.reset();
-  }catch(err){
-    console.error(err);
-    st.textContent="Pesanan belum terkirim ("+err.message+"). Coba lagi atau pesan lewat WhatsApp.";
-  }
-}else{
+    st.textContent="Mengirim pesanan...";
+    try{const r=await fetch(CONFIG.formEndpoint,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({...f,tema:t.nama,durasi:d.label})});
+      if(!r.ok)throw 0;st.textContent="Pesanan terkirim. Kami akan menghubungi Anda lewat WhatsApp.";e.target.reset()}
+    catch{st.textContent="Pesanan belum terkirim. Periksa koneksi lalu coba lagi, atau pesan lewat WhatsApp."}
+  }else{
     window.open(waUrl(txt),"_blank","noopener");
     st.textContent="Data pesanan sudah disiapkan di WhatsApp. Tekan kirim di sana untuk menyelesaikan.";
   }
