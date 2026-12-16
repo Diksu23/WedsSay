@@ -642,6 +642,15 @@ $("#p-form").addEventListener("submit",async e=>{
       headers:{"Content-Type":"text/plain;charset=utf-8"},
       body:JSON.stringify({...f,action:"order",tema:t.nama,durasi:d.label,harga:harga(t,d)})
     });
+    const j=await r.json();
+    if(!j.ok)throw new Error(j.error||"Gagal");
+    st.textContent="Pesanan terkirim. Kami akan menghubungi Anda lewat WhatsApp.";
+    e.target.reset();
+  }catch(err){
+    console.error(err);
+    st.textContent="Pesanan belum terkirim ("+err.message+"). Coba lagi atau pesan lewat WhatsApp.";
+  }
+}else{
 
 /* Menu aktif + sapaan awal */
 /* Animasi tambahan */
