@@ -637,11 +637,7 @@ $("#p-form").addEventListener("submit",async e=>{
   if(CONFIG.formEndpoint){
   st.textContent="Mengirim pesanan...";
   try{
-    const r=await fetch(CONFIG.formEndpoint,{
-      method:"POST",
-      headers:{"Content-Type":"text/plain;charset=utf-8"},
-      body:JSON.stringify({...f,action:"order",tema:t.nama,durasi:d.label,harga:harga(t,d)})
-    });
+    const r=await fetch(CONFIG.formEndpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...f,tema:t.nama,durasi:d.label,harga:harga(t,d)})};
     const j=await r.json();
     if(!j.ok)throw new Error(j.error||"Gagal");
     st.textContent="Pesanan terkirim. Kami akan menghubungi Anda lewat WhatsApp.";
