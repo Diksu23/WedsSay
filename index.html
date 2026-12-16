@@ -37,7 +37,16 @@ section{padding:5rem 0}
 header{position:sticky;top:0;z-index:20;background:rgba(246,241,218,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .r1{display:flex;align-items:center;gap:1.2rem;height:66px}
 .logo{font:900 1.55rem var(--ser);color:var(--ink);text-decoration:none;display:flex;gap:.5rem;align-items:center}
-.logo .i{color:var(--rose);width:1.15em;height:1.15em}
+/* Logo animasi: teh dituang (looping 5 detik) */
+.tea{width:1.6em;height:1.6em;flex:none}
+.tea .pot{transform-origin:16px 14px;animation:tPot 5s ease-in-out infinite}
+.tea .stream{stroke-dasharray:100;stroke-dashoffset:100;animation:tStream 5s ease-in-out infinite}
+.tea .fill{transform:translateY(1.5px);animation:tFill 5s ease-in-out infinite}
+.tea .steam{opacity:0;animation:tSteam 5s ease-in-out infinite}
+@keyframes tPot{0%{transform:rotate(0)}14%,70%{transform:rotate(40deg)}82%,100%{transform:rotate(0)}}
+@keyframes tStream{0%,14%{stroke-dashoffset:100}22%,66%{stroke-dashoffset:0}74%,100%{stroke-dashoffset:-100}}
+@keyframes tFill{0%,20%{transform:translateY(12px);opacity:1}70%,92%{transform:translateY(1.5px);opacity:1}98%,100%{transform:translateY(1.5px);opacity:0}}
+@keyframes tSteam{0%,70%{opacity:0;transform:translateY(0)}80%{opacity:.8}92%,100%{opacity:0;transform:translateY(-2px)}}
 .srch{position:relative;flex:1;max-width:430px;margin-left:auto}
 .srch input{padding:.62rem 3.2rem .62rem 1.2rem;border-radius:99px;border:1.5px solid var(--line);background:#fffdf0;font-size:.9rem}
 .srch button{position:absolute;right:4px;top:4px;width:34px;height:34px;border-radius:50%;border:0;background:var(--rose);color:#fff;cursor:pointer;display:grid;place-items:center}
@@ -332,7 +341,21 @@ footer{margin-top:5rem}
 <div id="prog" aria-hidden="true"></div>
 <header>
   <div class="wrap r1">
-    <a class="logo" href="#beranda"><svg class="i"><use href="#i-heart"/></svg>InviTea</a>
+    <a class="logo" href="#beranda"><svg class="tea" viewBox="0 0 48 48" aria-hidden="true">
+  <defs><clipPath id="cupClip"><path d="M22 31h16v3a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7z"/></clipPath></defs>
+  <rect width="48" height="48" rx="14" fill="#6b7a2c"/>
+  <g clip-path="url(#cupClip)"><rect class="fill" x="21" y="31" width="18" height="12" fill="#f0a93b"/></g>
+  <path d="M21 30h18v4a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8z" fill="none" stroke="#f6f1da" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M39 32h1.5a2.5 2.5 0 0 1 0 5H38.5" fill="none" stroke="#f6f1da" stroke-width="1.6" stroke-linecap="round"/>
+  <path class="steam" d="M32 27c-1.5-1.5 1.5-3 0-4.5M36 27c-1.5-1.5 1.5-3 0-4.5" fill="none" stroke="#f6f1da" stroke-width="1.2" stroke-linecap="round"/>
+  <path class="stream" d="M28.4 18.5V38" pathLength="100" fill="none" stroke="#f0a93b" stroke-width="1.8" stroke-linecap="round"/>
+  <g class="pot">
+    <path d="M9.4 10.5c-4.5 0-4.5 7.5 0 7.5" fill="none" stroke="#f6f1da" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M21.5 11.5l6-3.5 1 1.7-5.5 4.8z" fill="#f6f1da"/>
+    <ellipse cx="16" cy="14" rx="7" ry="6" fill="#f6f1da"/>
+    <circle cx="16" cy="7.6" r="1.3" fill="#f6f1da"/>
+  </g>
+</svg>InviTea</a>
     <form class="srch" id="sf" role="search"><input id="q" type="search" placeholder="Cari desain, mis. floral" aria-label="Cari desain" autocomplete="off"><button type="submit" aria-label="Cari"><svg class="i"><use href="#i-search"/></svg></button></form>
     <a class="top-l" href="#katalog" data-tag="Favorit"><svg class="i"><use href="#i-heart"/></svg><span>Favorit</span> (<b id="fc">0</b>)</a>
   </div>
