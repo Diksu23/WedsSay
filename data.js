@@ -6,9 +6,9 @@
 /* 1. PENGATURAN TOKO */
 const CONFIG = {
   wa: "6287838861348",   // nomor WhatsApp admin: 62 + nomor tanpa 0 di depan
-  brand: "WedsSay",
+  brand: "InviTea",
   formEndpoint: "https://script.google.com/macros/s/AKfycbxFotynC2CZhbZalUF7XNXL_yIJ4GZ3cQ3KMdx0nDcEXKgn5O5YUxCL_YgfqppNluieXQ/exec",      // opsional: URL Formspree / Google Apps Script. Kosong = pesanan dikirim lewat WhatsApp
-  tentang: "WedsSay adalah studio undangan pernikahan digital. Pilih desain, kirimkan data Anda, dan undangan siap dibagikan ke semua tamu lewat satu tautan."
+  tentang: "InviTea adalah studio undangan pernikahan digital. Pilih desain, kirimkan data Anda, dan undangan siap dibagikan ke semua tamu lewat satu tautan."
 };
 
 /* 2. MASA AKTIF (lama undangan tayang di internet)
