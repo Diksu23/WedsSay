@@ -7,7 +7,7 @@
 const CONFIG = {
   wa: "6287838861348",   // nomor WhatsApp admin: 62 + nomor tanpa 0 di depan
   brand: "WedsSay",
-  formEndpoint: "",      // opsional: URL Formspree / Google Apps Script. Kosong = pesanan dikirim lewat WhatsApp
+  formEndpoint: "https://script.google.com/macros/s/AKfycbxxPxe2WYy9oLMWjNiMXSTBe83RmkbKFMAu4njwl2cvltxsOqYsdnKNnnBWT_WQYKZk5w/exec",      // opsional: URL Formspree / Google Apps Script. Kosong = pesanan dikirim lewat WhatsApp
   tentang: "WedsSay adalah studio undangan pernikahan digital. Pilih desain, kirimkan data Anda, dan undangan siap dibagikan ke semua tamu lewat satu tautan."
 };
 
