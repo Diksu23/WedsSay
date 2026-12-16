@@ -387,15 +387,15 @@ footer{margin-top:5rem}
     <div class="sec-head rv"><p class="eb">Janji kami</p><h2>Tanpa mantra rahasia, hanya kerja yang jujur.</h2></div>
     <div class="pm">
       <div>
-        <div class="pc y rv"><h3>Bingung memilih?</h3><p>Ceritakan kebutuhanmu, kami bantu pilihkan desain yang paling cocok. Konsultasi gratis.</p><a class="btn go" id="ask" href="#" target="_blank" rel="noopener">TANYA SEKARANG<span class="ar"><svg class="i"><use href="#i-arrow"/></svg></span></a></div>
-        <div class="pc l rv" style="--i:1"><h3>Coba seperti tamu</h3><p>Buka contoh undangan lengkap dengan sampul, hitung mundur, dan RSVP.</p><a class="btn go" id="demo1" href="#" target="_blank" rel="noopener">COBA LANGSUNG<span class="ar"><svg class="i"><use href="#i-arrow"/></svg></span></a></div>
+        <div class="pc y rv"><h3>Bingung memilih?</h3><p>Ceritakan kebutuhanmu, kami bantu pilihkan desain yang paling cocok. Konsultasi gratis lho...</p><a class="btn go" id="ask" href="#" target="_blank" rel="noopener">TANYA SEKARANG<span class="ar"><svg class="i"><use href="#i-arrow"/></svg></span></a></div>
+        <div class="pc l rv" style="--i:1"><h3>Coba pov tamu</h3><p>Buka contoh undangan lengkap dengan cover, countdown, dan RSVP.</p><a class="btn go" id="demo1" href="#" target="_blank" rel="noopener">COBA LANGSUNG<span class="ar"><svg class="i"><use href="#i-arrow"/></svg></span></a></div>
       </div>
       <div class="gall" id="gall"></div>
     </div>
   </div></div>
 
   <div class="rit">
-    <div class="rl rv"><p class="eb">Semudah ini</p><h2>Punya undangan dalam empat langkah.</h2><p>Pilih desain, kirim data, cek draf, lalu bagikan tautannya ke semua tamu.</p><a class="lnk" href="#cara">Lihat cara kerja</a></div>
+    <div class="rl rv"><p class="eb">Semudah ini</p><h2>Punya undangan keren cuma empat langkah.</h2><p>Pilih desain, kirim data, cek draf, lalu bagikan tautannya ke semua tamu.</p><a class="lnk" href="#cara">Lihat cara kerja</a></div>
     <div class="rr rv" style="--i:1">
       <svg class="cir" viewBox="0 0 150 150" aria-hidden="true"><path id="cp2" d="M75 75m-58 0a58 58 0 1 1 116 0a58 58 0 1 1-116 0" fill="none"/><text font-size="11" font-weight="800" letter-spacing="2.4" fill="#2f3414"><textPath href="#cp2">WEDSSAY &#8226; DENGAN CINTA &#8226; </textPath></text><path d="M75 66c-5-9-19-4-14 8 4 7 14 13 14 13s10-6 14-13c5-12-9-17-14-8z" fill="#6b7a2c"/></svg>
       <b>Ikuti perjalanan kami</b>
@@ -515,7 +515,7 @@ const ic=n=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const byId=id=>THEMES.find(t=>t.id===id),dur=id=>DURASI.find(d=>d.id===id)||DURASI[0];
 const harga=(t,d)=>t.harga+d.tambah;
 const waUrl=x=>`https://wa.me/${CONFIG.wa}?text=`+encodeURIComponent(x);
-const waTema=(t,d)=>waUrl(`Halo ${CONFIG.brand}, saya tertarik dengan tema “${t.nama}” untuk masa aktif ${d.label} (${rp(harga(t,d))}). Mohon informasi mengenai langkah pemesanannya. Terima kasih.`);
+const waTema=(t,d)=>waUrl(`Haii Admin ${CONFIG.brand}, saya cukup tertarik nih sama tema “${t.nama}” yang masa aktifnya ${d.label} (${rp(harga(t,d))}). Butuh info lebih lanjutnya dong gimana langkah pemesanannya. Terima kasih :>`);
 const demoUrl=t=>t.demo?`${t.demo}${t.demo.includes("?")?"&":"?"}demo=1`:`undangan-template/index.html?tema=${t.id}`;
 const tagsHtml=t=>t.tags.map(x=>`<span class="tag">${x}</span>`).join("");
 const thumb=t=>`<div class="thumb" style="--a:${t.warna[0]};--b:${t.warna[1]};--c:${t.warna[2]}"><img src="assets/themes/${t.id}.jpg" alt="Pratinjau tema ${t.nama}" loading="lazy" onload="this.parentElement.classList.add('has')" onerror="this.remove()"><div class="in"><small>The Wedding of</small><h3>${t.nm}</h3><span>${t.tgl}</span></div></div>`;
@@ -536,7 +536,7 @@ document.addEventListener("click",e=>{
 
 /* Teks toko */
 $("#wl-about").textContent=CONFIG.tentang;$("#foot-about").textContent=CONFIG.tentang;
-$("#wa-custom").href=waUrl(`Halo ${CONFIG.brand}, saya ingin bertanya mengenai pembuatan undangan dengan desain custom. Terima kasih.`);
+$("#wa-custom").href=waUrl(`Halo ${CONFIG.brand}, Aku mau tanya gimana cara pembuatan undangan dengan desain sesuai yang kumau. Terima kasih.`);
 
 /* Katalog, favorit, pencarian */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
@@ -577,7 +577,7 @@ THEMES.forEach(t=>t.tags.forEach(g=>cnt[g]=(cnt[g]||0)+1));
 $("#tiles").innerHTML=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,4).map((g,i)=>`<a class="tile rv" style="--i:${i}" href="#katalog" data-tag="${g}">${ic(TI[g]||"heart")}<span>${g}</span></a>`).join("");
 $("#best").innerHTML=ord.slice(0,4).map(card).join("");
 $("#gall").innerHTML=ord.slice(0,6).map((t,i)=>`<button class="gi rv rv-z" style="--i:${i%3}" data-open="${t.id}" aria-label="Lihat ${t.nama}">${thumb(t)}</button>`).join("");
-const ask=waUrl(`Halo ${CONFIG.brand}, saya membutuhkan bantuan untuk memilih desain undangan. Mohon rekomendasinya. Terima kasih.`);
+const ask=waUrl(`Halo ${CONFIG.brand}, Aku butuh bantuan untuk memilih desain undangan yang ada dong. Butuh rekomendasinya. Terima kasih.`);
 $("#ask").href=ask;$("#wab").href=ask;$("#ig").href=CONFIG.ig||ask;$("#demo1").href=demoUrl(ord[0]);
 $("#cfa").href=ask;
 upFav();renderGrid();
