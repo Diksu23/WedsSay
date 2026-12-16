@@ -1,0 +1,3 @@
+Letakkan gambar pratinjau tema di folder ini.
+Nama file harus sama dengan id tema di data.js, contoh: melati-putih.jpg
+Rasio 3:4 (mis. 900x1200 px), JPG/WebP, di bawah 150 KB.

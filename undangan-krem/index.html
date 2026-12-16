@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Wedding</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Petit+Formal+Script&family=Quicksand:wght@500;600;700&display=swap">
+<style>
+:root{--a:#fdf6ea;--b:#ebe2cf;--c:#5a4638;--yl:#f6ee8e;--sg:#a9b972;--e:cubic-bezier(.22,1,.36,1);--sc:"Petit Formal Script","Brush Script MT",cursive;--san:"Quicksand",system-ui,sans-serif;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:500 .95rem/1.7 var(--san);color:var(--c);background:#efe6d6;text-align:center;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}[hidden]{display:none!important}
+p{margin:0}h1,h2,h3{margin:0;font-weight:400}img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.sc{font-family:var(--sc);font-weight:400;line-height:1.15}
+main{position:relative;max-width:480px;margin:auto;background:var(--a);overflow:hidden;box-shadow:0 0 60px rgba(90,70,56,.14)}
+section{position:relative;padding:4.5rem 1.6rem}
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1.1s var(--e) calc(var(--i,0)*130ms),transform 1.1s var(--e) calc(var(--i,0)*130ms)}
+.rv-l{transform:translateX(-60px) rotate(-6deg)}.rv-r{transform:translateX(60px) rotate(6deg)}.rv-z{transform:scale(.7)}
+.rv-sw{transform:rotate(-9deg);transform-origin:50% 0}
+.rv.in{opacity:1;transform:none}
+.btn{display:inline-block;padding:.8rem 1.8rem;border-radius:99px;border:0;background:var(--c);color:#fff;font-weight:700;cursor:pointer;text-decoration:none;transition:transform .4s var(--e),box-shadow .4s var(--e)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(90,70,56,.25)}
+/* bunga pojok */
+.fl{position:absolute;width:118px;pointer-events:none;z-index:1;transform-origin:70% 0;animation:sway 6s ease-in-out infinite alternate}
+.fl.tr{top:-6px;right:-20px}.fl.bl{bottom:-22px;left:-30px;transform:scale(-1,-1);animation-delay:-3s}
+@keyframes sway{from{rotate:-2.5deg}to{rotate:2.5deg}}
+.fl svg{display:block;width:100%;height:auto}
+/* sampul */
+#cover{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--a);transition:opacity 1.1s var(--e),transform 1.4s var(--e),visibility 0s 1.4s}
+body.open #cover{opacity:0;transform:translateY(-6%);visibility:hidden;pointer-events:none}
+#cover h1{font-size:clamp(3rem,15vw,4.6rem);margin:.4rem 0}
+.tamu{margin:1.4rem 0 1.4rem;opacity:.8}.tamu b{display:block;font:700 1.2rem var(--san)}
+/* hero */
+.hero{padding-top:5rem;padding-bottom:6rem;min-height:100dvh}
+section>*:not(.fl):not(.pearl){position:relative;z-index:2}
+.big{font-size:clamp(2.6rem,11vw,3.4rem);animation:rise 1.4s var(--e) both}
+.ill{width:min(250px,70%);margin:1.2rem auto .6rem;animation:pop 1.6s var(--e) .35s both}
+.ill svg,.ill img{width:100%;height:auto}
+.nm{font-size:2.3rem;animation:rise 1.4s var(--e) .7s both}
+.dt{font-size:1.5rem;letter-spacing:.05em;animation:rise 1.4s var(--e) .9s both}
+.cd{display:flex;justify-content:center;gap:1.1rem;margin-top:1.6rem;animation:rise 1.4s var(--e) 1.1s both}
+.cd b{display:block;font-size:1.4rem;line-height:1.1}.cd span{font-size:.68rem;opacity:.7}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:translateY(40px) scale(.8)}70%{transform:translateY(-6px) scale(1.03)}100%{opacity:1;transform:none}}
+/* polaroid */
+.pl{display:block;background:#f6f4f2;padding:8px 8px 28px;box-shadow:0 6px 16px rgba(90,70,56,.2)}
+.pi{position:relative;aspect-ratio:1;background:linear-gradient(160deg,#fff,var(--b));display:grid;place-items:center;font:2.6rem var(--sc);overflow:hidden}
+.pi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* musik */
+.music{padding-block:2rem}
+.rec{all:unset;cursor:pointer;display:inline-flex;align-items:center;position:relative;transition:transform .5s var(--e)}
+.rec:hover{transform:scale(1.04)}.rec:focus-visible{outline:3px solid var(--c);outline-offset:6px}
+.rec .pl{position:relative;z-index:2;width:130px;transform:rotate(-3deg)}
+.vin{width:118px;height:118px;margin-left:-44px;border-radius:50%;background:radial-gradient(circle,#f6f4f2 0 14%,#1b1b1b 15%,#2c2c2c 40%,#161616 41%,#262626 70%,#111 71%);box-shadow:0 6px 16px rgba(0,0,0,.25);animation:spin 5s linear infinite paused}
+.rec.spin .vin{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.music p{margin-top:.8rem;font-size:.9rem}.note{font-size:.78rem;opacity:.7;min-height:1.2em}
+/* kutipan */
+.pair{margin:1.2rem 0;font-size:1.7rem;display:flex;align-items:center;justify-content:center;gap:.8rem}
+.pair i{font-style:normal;color:#c9a64c;animation:beat 1.8s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.35)}30%{transform:scale(1)}}
+.q{max-width:32ch;margin:0 auto;font-size:.92rem}
+/* mempelai */
+.mem{padding-inline:1.2rem}
+.row{position:relative;display:flex;align-items:center;gap:1.2rem;margin-bottom:2.6rem}
+.row.rev{flex-direction:row-reverse;text-align:right}
+.row .pl{width:44%;flex:none}
+.row.rev .pl{transform:rotate(3deg)}.row:not(.rev) .pl{transform:rotate(-3deg)}
+.row h3{font:400 2.3rem var(--sc)}.row small{display:block;font-size:.72rem;opacity:.8;line-height:1.5}.row .tx{flex:1;text-align:left}.row.rev .tx{text-align:right}
+.curve{position:absolute;left:0;top:30%;width:100%;height:55%;pointer-events:none;overflow:visible}
+.curve path{fill:none;stroke:var(--c);stroke-width:.7;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 3s ease-in-out .4s}
+.mem.in .curve path{stroke-dashoffset:0}
+/* kalender */
+.cal{display:inline-block;width:min(300px,100%);padding:1.4rem 1.2rem;background:var(--yl);border:7px dotted var(--yl);border-radius:16px;box-shadow:0 8px 20px rgba(90,70,56,.12)}
+.cal h3{font:400 1.5rem var(--sc);margin-bottom:.6rem}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:.25rem;font-size:.76rem}.cg b{font-weight:700}
+.hd{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%235a4638' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E") center/contain no-repeat;color:#fff;font-weight:700;animation:beat 1.8s ease-in-out infinite}
+.evs{margin-top:2.4rem;display:grid;gap:2rem}
+.evs svg{width:64px;height:64px;fill:none;stroke:var(--c);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.evs h3{font:400 1.9rem var(--sc)}
+/* lokasi: amplop */
+.lok{padding-block:3rem}
+.e3{position:relative;width:min(330px,100%);height:310px;margin:1rem auto}
+.e3 .bk{position:absolute;right:0;top:34px;width:76%;height:230px;border-radius:8px;background:linear-gradient(160deg,#b4c47c,#98ac62)}
+.e3 .fp{position:absolute;right:0;top:34px;width:76%;height:130px;background:#a4b66e;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1.4s var(--e) .4s}
+.e3.in .fp{transform:rotateX(180deg)}
+.e3 .cd3{position:absolute;left:0;top:70px;width:64%;padding:1.8rem 1rem 1.6rem;background:var(--b);border:6px dotted var(--b);border-radius:46% 54% 50% 50%/30% 30% 70% 70%;box-shadow:0 8px 20px rgba(90,70,56,.14);z-index:2;opacity:0;transform:translateY(60px);transition:opacity 1s var(--e) .9s,transform 1.4s var(--e) .9s}
+.e3.in .cd3{opacity:1;transform:none}
+.cd3 h3{font:400 1.8rem var(--sc)}.cd3 p{font-size:.85rem}.cd3 .btn{margin-top:.6rem;padding:.4rem 1rem;font-size:.78rem;background:var(--yl);color:var(--c)}
+.e3 .mp{position:absolute;right:-4px;bottom:12px;width:48%;z-index:3;transform:rotate(3deg)}
+.mp svg{display:block;width:100%;height:auto;background:#fff}
+/* hadiah */
+.gift .pearl{position:absolute;right:-10px;top:0;width:110px;z-index:0}
+.gift h2{font:400 2.2rem var(--sc);margin-bottom:.8rem}
+.gc{width:min(290px,100%);margin:1.4rem auto 0;padding:1.6rem 1rem;background:var(--b);border:6px dotted var(--b);border-radius:46% 54% 50% 50%/36% 40% 60% 64%;box-shadow:0 8px 20px rgba(90,70,56,.12);position:relative;z-index:1}
+.gc b{display:block;font-size:1.3rem;letter-spacing:.04em}.gc small{font-weight:700;color:#d2692c}
+.gc button{margin-top:.5rem;padding:.35rem 1rem;border-radius:99px;border:1.5px solid var(--c);background:none;cursor:pointer;font-weight:700}
+/* rsvp */
+.rsvp h2{font:400 2.1rem var(--sc);margin-bottom:1rem}
+form{display:grid;gap:.9rem;text-align:left;background:var(--b);padding:1.4rem;border-radius:20px}
+label{display:grid;gap:.3rem;font-weight:700;font-size:.85rem}
+input,select,textarea{padding:.7rem .9rem;border:1.5px solid rgba(90,70,56,.2);border-radius:10px;background:#fff;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--c);outline:0}
+.st{font-weight:700;min-height:1.4em;text-align:center}
+/* penutup */
+.end{padding-bottom:3rem}
+.end .big2{position:relative;width:62%;margin:0 auto 0 4%;transform:rotate(-3deg)}
+.end .big2 .pl{padding:10px 10px 34px}
+.see{font:400 2.4rem/1.1 var(--sc);text-align:right;margin:-1.6rem 0 2rem;position:relative;z-index:2}.see span{display:block;font-size:1.4rem}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+.gal .pl{padding:5px 5px 16px}.gal .pi{font-size:1.4rem}
+.gal .pl:nth-child(odd){transform:rotate(-2deg)}.gal .pl:nth-child(even){transform:rotate(2deg)}
+.gal .pl.rv.in{transform:rotate(var(--t,0deg))}
+.foot{margin-top:2.4rem;font-size:.8rem;opacity:.85}.foot .sc{font-size:1.4rem;margin-top:.4rem}
+#mus{display:none!important}
+#expired{min-height:100dvh;display:grid;place-content:center;padding:2rem;gap:.8rem;background:var(--a)}#expired h1{font:400 2.4rem var(--sc)}#expired p{max-width:36ch;margin:auto}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}.curve path{stroke-dashoffset:0}}
+</style>
+</head>
+<body class="lock">
+<div id="expired" hidden><p class="eb">MASA AKTIF BERAKHIR</p><h1>Undangan ini sudah berakhir</h1><p>Terima kasih atas doa dan kehadiran Anda. Semoga kebahagiaan selalu menyertai kedua mempelai.</p></div>
+<div id="app">
+  <div id="cover"><div>
+    <p class="sc" style="font-size:1.4rem">The Wedding of</p>
+    <h1 class="sc jdl"></h1>
+    <p class="tamu">Kepada Yth.<b id="tamu">Tamu Undangan</b></p>
+    <button class="btn" id="buka">Buka undangan</button>
+  </div></div>
+  <main>
+    <section class="hero" data-fl="tr bl">
+      <h1 class="sc big">We&rsquo;re Getting<br>Married!</h1>
+      <div class="ill" id="ill"></div>
+      <h2 class="sc nm jdl"></h2>
+      <p class="dt" id="tglNum"></p>
+      <div class="cd" id="cd" aria-label="Hitung mundur"></div>
+    </section>
+    <section class="music rv rv-z"><button class="rec" id="rec" aria-label="Putar musik"><span class="pl"><span class="pi" id="recpi"></span></span><span class="vin"></span></button><p>Tap Here to Music</p><p class="note" id="rn"></p></section>
+    <section data-fl="bl"><p id="salam" class="rv" style="max-width:34ch;margin:0 auto 1.4rem"></p><div class="pair sc rv" id="pair"></div><p class="q rv" id="doa"></p></section>
+    <section class="mem" id="memSec"><div id="mem"></div></section>
+    <section data-fl="tr"><div id="cal" class="rv rv-z"></div><div class="evs" id="evs"></div></section>
+    <section class="lok" id="lok"></section>
+    <section class="gift" id="amplopSec" data-fl="tr"><div class="pearl" id="pearl" aria-hidden="true"></div><h2 class="sc rv">Wedding Gift</h2><p class="rv" style="max-width:32ch;margin:auto">Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Jika memberi adalah ungkapan kasih Anda, dapat melalui:</p><div id="rek"></div></section>
+    <section class="rsvp"><h2 class="sc rv">Konfirmasi Kehadiran</h2><div class="rv"><form id="rsvp"><label>Nama<input name="nama" required></label><label>Kehadiran<select name="hadir"><option>Hadir</option><option>Tidak hadir</option><option>Masih ragu</option></select></label><label>Jumlah tamu<input name="jml" type="number" min="1" max="10" value="1"></label><label>Ucapan dan doa<textarea name="ucap" rows="3"></textarea></label><button class="btn" type="submit">Kirim konfirmasi</button><p class="st" id="st" role="status" aria-live="polite"></p></form></div></section>
+    <section class="end" data-fl="tr"><div class="big2 rv rv-l" id="bigpl"></div><p class="see rv">See You<span>at Our Wedding Day</span></p><div class="gal" id="gal"></div>
+      <div class="foot rv"><p>To Love, Laughter, and Happily Ever After</p><p class="sc" id="fnm"></p></div></section>
+  </main>
+  <button id="mus" hidden></button><audio id="aud" loop></audio>
+</div>
+<script>
+"use strict";
+/* ===================== EDIT BAGIAN INI UNTUK SETIAP KLIEN ===================== */
+const UNDANGAN = {
+  warna: ["#fdf6ea", "#ebe2cf", "#5a4638"],   // [latar, aksen lembut, warna utama]
+  aktif: { mulai: "2027-08-20", paket: "2w" },    // tanggal tayang (TTTT-BB-HH). paket: "2w" = 14 hari, "1m" = 30 hari
+  judul: "Alya & Bima",
+  ilustrasi: "",                                  // opsional: gambar ilustrasi pasangan (PNG transparan), mis. "foto/ilustrasi.png"
+  salam: "Dengan penuh syukur dan cinta, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu pada hari pernikahan kami.",
+  doa: "Dua hati yang dipertemukan dengan sederhana, kini melangkah bersama dengan penuh syukur. Terima kasih telah menjadi bagian dari doa dan kebahagiaan kami.",
+  wanita: { nama: "Alya Putri Rahma", ortu: "Putri dari Bpk. Ahmad dan Ibu Siti", foto: "foto/wanita.jpg" },
+  pria:   { nama: "Bima Pratama",     ortu: "Putra dari Bpk. Budi dan Ibu Ratna", foto: "foto/pria.jpg" },
+  tanggal: "2027-09-12T08:00:00+07:00",
+  tglTeks: "Minggu, 12 September 2027",
+  acara: [
+    { judul: "Akad nikah", jam: "08.00 WIB", tempat: "Masjid Al-Ikhlas", alamat: "Jl. Kenanga No. 5, Yogyakarta", maps: "https://maps.google.com/?q=Yogyakarta" },
+    { judul: "Resepsi",    jam: "11.00 WIB", tempat: "Gedung Serbaguna", alamat: "Jl. Melati No. 10, Yogyakarta", maps: "https://maps.google.com/?q=Yogyakarta" }
+  ],
+  galeri: ["foto/1.jpg", "foto/2.jpg", "foto/3.jpg", "foto/4.jpg", "foto/5.jpg", "foto/6.jpg"],
+  kisah: [
+    { tahun: "2019", judul: "Pertama bertemu", teks: "Dipertemukan oleh teman di sebuah sore yang biasa, yang kemudian menjadi tidak biasa." },
+    { tahun: "2022", judul: "Memilih bersama",  teks: "Setelah banyak cerita dan tawa, kami yakin untuk berjalan di arah yang sama." },
+    { tahun: "2026", judul: "Lamaran",          teks: "Dua keluarga bertemu, dan hari baik pun ditetapkan." }
+  ],
+  rekening: [{ bank: "BCA", no: "1234567890", an: "Bima Pratama" }],   // kosongkan [] bila tidak dipakai
+  musik: "",                                      // contoh: "musik/lagu.mp3" (kosong = tanpa musik)
+  wa: "6281234567890"                             // nomor mempelai, tujuan RSVP
+};
+/* =============================================================================== */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const U = UNDANGAN, q = new URLSearchParams(location.search), HARI = { "2w": 14, "1m": 30 };
+const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const BL = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"], HR = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+const pad = n => String(n).padStart(2, "0");
+function bunga() {
+  const fl = (x, y, r) => `<g transform="translate(${x} ${y})">${[0, 1, 2, 3, 4].map(n => `<ellipse rx="${r * .55}" ry="${r}" cy="${-r * .7}" transform="rotate(${n * 72})" fill="#fff" stroke="#e4dfcf" stroke-width="1"/>`).join("")}<circle r="${r * .3}" fill="#f4e38a"/></g>`;
+  let s = `<svg viewBox="0 0 160 250" aria-hidden="true">`;
+  for (let i = 0; i < 5; i++) s += `<path d="M${52 + i * 14} 50 Q${46 + i * 14} 130 ${54 + i * 14} ${150 + i * 18}" stroke="#8fae5d" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  for (let k = 0; k < 9; k++) s += `<circle cx="${128 - k * 2.5}" cy="${14 + k * 22}" r="7" fill="#f3e46a" stroke="#e1cf55"/>`;
+  [[110, 40, 15], [82, 52, 13], [56, 40, 14], [96, 78, 12], [68, 76, 12], [124, 70, 11], [44, 68, 10]].forEach(a => s += fl(...a));
+  return s + `</svg>`;
+}
+function pearls() { let s = `<svg viewBox="0 0 110 230" aria-hidden="true">`; for (let k = 0; k < 14; k++) { const t = k / 13; s += `<circle cx="${100 - 70 * Math.sin(t * 1.5)}" cy="${6 + t * 210}" r="7" fill="#fff" stroke="#e3dccb"/>`; } return s + `</svg>`; }
+const COUPLE = `<svg viewBox="0 0 200 230" aria-label="Ilustrasi pengantin"><g stroke="#6b5444" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M32 215c-6-60 4-128 34-136 28 8 38 76 30 136z" fill="#fff"/><path d="M96 215V120c0-14 12-24 34-24s34 10 34 24v95z" fill="#2f2a2b"/><path d="M118 98l12 40 12-40z" fill="#fff"/><path d="M130 112l-4 14 4 20 4-20z" fill="#2f2a2b"/><circle cx="66" cy="82" r="24" fill="#ffd9bf"/><path d="M40 84c0-30 52-30 52 0l8 40c-24 6-46 6-68 0z" fill="#fff" opacity=".9"/><circle cx="66" cy="88" r="19" fill="#ffd9bf"/><circle cx="130" cy="72" r="26" fill="#ffd9bf"/><path d="M104 70c2-26 50-30 52 0-14-10-38-12-52 0z" fill="#3a2a22"/></g><g fill="#3a2a22"><circle cx="60" cy="90" r="2.2"/><circle cx="73" cy="90" r="2.2"/><circle cx="122" cy="76" r="2.2"/><circle cx="137" cy="76" r="2.2"/></g><g stroke="#3a2a22" stroke-width="2" fill="none" stroke-linecap="round"><path d="M62 98q5 4 10 0"/><path d="M125 86q5 4 10 0"/></g><g stroke="#6b5444" stroke-width="2.5"><circle cx="86" cy="150" r="9" fill="#fff"/><circle cx="80" cy="144" r="6" fill="#f7a9b8"/><circle cx="92" cy="145" r="6" fill="#fff"/></g></svg>`;
+const MAPSVG = `<svg viewBox="0 0 120 80"><rect width="120" height="80" fill="#cfd9b8"/><path d="M0 60Q40 50 70 20T120 0v14Q80 30 56 66T0 76z" fill="#e8d98a"/><rect x="6" y="6" width="34" height="22" fill="#b6c79a"/><rect x="82" y="44" width="30" height="26" fill="#b6c79a"/><path d="M60 22a8 8 0 1 1 .1 0L60 36z" fill="#d2452f"/><circle cx="60" cy="19" r="3" fill="#fff"/></svg>`;
+const ico = {
+  akad: `<svg viewBox="0 0 64 64"><circle cx="26" cy="36" r="13"/><circle cx="40" cy="36" r="13"/><path d="M22 14l4-6 4 6-4 5zM36 14l4-6 4 6-4 5z"/></svg>`,
+  resepsi: `<svg viewBox="0 0 64 64"><circle cx="32" cy="36" r="14"/><circle cx="32" cy="36" r="8"/><path d="M8 18v18M12 18v10a4 4 0 0 1-8 0V18M56 18c-5 4-5 14 0 18v14M56 18v32"/></svg>`
+};
+const ill = () => U.ilustrasi ? `<img src="${U.ilustrasi}" alt="Ilustrasi pasangan" onerror="this.outerHTML=COUPLE">` : COUPLE;
+function render() {
+  const [Y, M, D] = U.tanggal.slice(0, 10).split("-").map(Number), dt = new Date(Y, M - 1, D);
+  const w = U.wanita.nama.split(" ")[0], p = U.pria.nama.split(" ")[0];
+  $("#ill").innerHTML = ill();
+  $("#tglNum").textContent = `${pad(D)}.${pad(M)}.${String(Y).slice(2)}`;
+  $("#pair").innerHTML = `<span>${w}</span><i>\u2665</i><span>${p}</span>`;
+  $("#doa").textContent = U.doa; $("#fnm").textContent = `${w} & ${p}`;
+  $("#recpi").innerHTML = `<span style="width:80%;display:block">${COUPLE}</span>`;
+  const pl = (o, i) => `<div class="pl"><div class="pi">${o.nama[0]}${o.foto ? `<img src="${o.foto}" alt="" onerror="this.remove()">` : ""}</div></div>`;
+  $("#mem").innerHTML = `<svg class="curve" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M40 6C58 12 44 24 58 40S36 58 54 92"/></svg>
+    <div class="row rv rv-l">${pl(U.wanita)}<div class="tx"><h3>${w}</h3><small>Mempelai Wanita<br>${U.wanita.nama}<br>${U.wanita.ortu}</small></div></div>
+    <div class="row rev rv rv-r">${pl(U.pria)}<div class="tx"><h3>${p}</h3><small>Mempelai Pria<br>${U.pria.nama}<br>${U.pria.ortu}</small></div></div>`;
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { $("#memSec").classList.add("in"); o.disconnect(); } }), { threshold: .3 }).observe($("#memSec"));
+  const first = dt.getDay(), n = new Date(Y, M, 0).getDate();
+  $("#cal").innerHTML = `<div class="cal"><h3>${BL[M - 1]} ${Y}</h3><div class="cg">${["Min","Sen","Sel","Rab","Kam","Jum","Sab"].map(d => `<b>${d}</b>`).join("")}${"<span></span>".repeat(new Date(Y, M - 1, 1).getDay())}${Array.from({ length: n }, (_, k) => `<span class="${k + 1 === D ? "hd" : ""}">${pad(k + 1)}</span>`).join("")}</div></div>`;
+  $("#evs").innerHTML = U.acara.map((a, i) => `<div class="rv" style="--i:${i}">${/akad/i.test(a.judul) ? ico.akad : ico.resepsi}<h3>${a.judul}</h3><p>${HR[first]}, ${pad(D)} - ${pad(M)} - ${Y}<br>Pukul ${a.jam}</p></div>`).join("");
+  $("#lok").innerHTML = U.acara.map(a => `<div class="e3 rv"><span class="bk"></span><span class="fp"></span><div class="cd3"><h3>Lokasi</h3><p>${a.tempat}</p><p style="font-size:.74rem;opacity:.8">${a.alamat}</p><a class="btn" href="${a.maps}" target="_blank" rel="noopener">Lihat Lokasi</a></div><a class="pl mp" href="${a.maps}" target="_blank" rel="noopener" aria-label="Buka peta ${a.tempat}">${MAPSVG}</a></div>`).join("");
+  $("#pearl").innerHTML = pearls();
+  if (U.rekening.length) $("#rek").innerHTML = U.rekening.map((k, i) => `<div class="gc rv rv-sw" style="--i:${i}"><small>${k.bank}</small><b>${k.no}</b><p>a.n. ${k.an}</p><button data-no="${k.no}">Salin nomor</button></div>`).join("");
+  else $("#amplopSec").hidden = true;
+  $("#bigpl").innerHTML = `<div class="pl"><div class="pi"><span style="width:80%;display:block">${COUPLE}</span></div></div>`;
+  $("#gal").innerHTML = U.galeri.slice(0, 9).map((f, i) => `<div class="pl rv rv-z" style="--i:${i % 3};--t:${i % 2 ? 2 : -2}deg"><div class="pi">\u2665${f ? `<img src="${f}" alt="Foto ${i + 1}" loading="lazy" onerror="this.remove()">` : ""}</div></div>`).join("");
+  $$("[data-fl]").forEach(s => s.dataset.fl.split(" ").forEach(pos => s.insertAdjacentHTML("afterbegin", `<div class="fl ${pos}" aria-hidden="true">${bunga()}</div>`)));
+  const rec = $("#rec"), aud = $("#aud");
+  aud.addEventListener("play", () => rec.classList.add("spin")); aud.addEventListener("pause", () => rec.classList.remove("spin"));
+  rec.addEventListener("click", () => { if (!U.musik) { $("#rn").textContent = "Musik belum diatur untuk undangan ini."; return; } aud.paused ? aud.play() : aud.pause(); });
+}
+/* ===== Inti (sama untuk kedua desain, tidak perlu diubah) ===== */
+const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: .15 });
+const watch = () => $$(".rv:not(.in)").forEach(el => io.observe(el));
+const DEMO = q.has("demo");
+function boot() {
+  if (DEMO) { U.galeri = U.galeri.map(() => ""); U.wanita.foto = U.pria.foto = ""; U.sampul = ""; U.ilustrasi = ""; U.musik = ""; }
+  const end = new Date(U.aktif.mulai + "T00:00:00+07:00");
+  end.setDate(end.getDate() + (HARI[U.aktif.paket] || 14));
+  if (!DEMO && Date.now() > end) { $("#app").hidden = true; $("#expired").hidden = false; document.body.classList.remove("lock"); return; }
+  const r = document.documentElement.style;
+  ["--a", "--b", "--c"].forEach((v, i) => r.setProperty(v, U.warna[i]));
+  document.title = "The Wedding of " + U.judul;
+  $$(".jdl").forEach(e => e.textContent = U.judul);
+  $$(".tgl").forEach(e => e.textContent = U.tglTeks);
+  $("#salam").textContent = U.salam;
+  if (q.get("to")) $("#tamu").textContent = q.get("to");
+  render();
+  const target = new Date(U.tanggal);
+  const tick = () => {
+    const s = Math.max(0, Math.floor((target - Date.now()) / 1000));
+    $("#cd").innerHTML = [["Hari", Math.floor(s / 86400)], ["Jam", Math.floor(s % 86400 / 3600)], ["Menit", Math.floor(s % 3600 / 60)], ["Detik", s % 60]]
+      .map(([l, n]) => `<div><b>${String(n).padStart(2, "0")}</b><span>${l}</span></div>`).join("");
+  };
+  tick(); setInterval(tick, 1000);
+  const aud = $("#aud"), mus = $("#mus");
+  if (U.musik) { aud.src = U.musik; mus.hidden = false; }
+  $("#buka").addEventListener("click", () => {
+    document.body.classList.add("open"); document.body.classList.remove("lock");
+    if (U.musik) aud.play().then(() => mus.classList.add("on")).catch(() => {});
+    if (typeof onOpen === "function") onOpen();
+  });
+  mus.addEventListener("click", () => { if (aud.paused) { aud.play(); mus.classList.add("on"); } else { aud.pause(); mus.classList.remove("on"); } });
+  document.addEventListener("submit", e => {
+    if (e.target.id !== "rsvp") return;
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(e.target));
+    const t = `Halo, saya ${f.nama}. Konfirmasi: ${f.hadir} (${f.jml} orang).\nUcapan: ${f.ucap || "-"}`;
+    window.open(`https://wa.me/${U.wa}?text=${encodeURIComponent(t)}`, "_blank", "noopener");
+    $("#st").textContent = "Terima kasih. Konfirmasi Anda sudah disiapkan di WhatsApp.";
+  });
+  document.addEventListener("click", async e => {
+    const b = e.target.closest("[data-no]"); if (!b) return;
+    try { await navigator.clipboard.writeText(b.dataset.no); b.textContent = "Tersalin"; } catch { b.textContent = b.dataset.no; }
+  });
+  watch();
+}
+boot();
+</script>
+</body>
+</html>

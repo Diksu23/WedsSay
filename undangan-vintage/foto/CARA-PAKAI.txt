@@ -1,0 +1,2 @@
+Letakkan foto di sini: sampul.jpg (potret, tone gelap/hangat), 1.jpg sampai 4.jpg (galeri).
+Nama file bisa diubah di bagian UNDANGAN pada index.html.

@@ -1,0 +1,2 @@
+Letakkan foto undangan di sini: pria.jpg, wanita.jpg, 1.jpg sampai 6.jpg.
+Nama file bisa diubah di bagian UNDANGAN pada index.html.
