@@ -1,0 +1,2 @@
+Opsional: bioskop.png = ilustrasi pasangan di bioskop (PNG transparan, rasio sekitar 300:260).
+Tanpa file ini, undangan memakai ilustrasi bawaan.
