@@ -298,6 +298,38 @@ footer{margin-top:5rem}
 .curtain.out.bw{transform:translateX(101%)}
 .curtain .i{width:52px;height:52px;color:var(--gold);fill:var(--gold)}
 .curtain p{font:italic 800 2.8rem var(--ser);margin-top:.4rem}
+ /* ===== keranjang kuning ===== */
+.cartbtn{position:relative;width:44px;height:44px;border-radius:50%;border:0;background:var(--gold);color:var(--ink);cursor:pointer;display:grid;place-items:center;flex:none;box-shadow:0 6px 16px rgba(120,90,0,.28);transition:transform .4s var(--e)}
+.cartbtn:hover{transform:translateY(-2px) rotate(-6deg)}.cartbtn .i{width:1.3em;height:1.3em}
+.cartbtn b{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--rose);color:#fff;font:700 .72rem/20px var(--san);text-align:center}
+.cartbtn[data-n="0"] b{display:none}
+.cartbtn.bump{animation:bump .6s var(--e)}@keyframes bump{30%{transform:scale(1.25) rotate(-10deg)}60%{transform:scale(.92)}}
+.fly{position:fixed;z-index:200;width:18px;height:18px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(242,199,68,.4);pointer-events:none}
+#toast{position:fixed;left:50%;bottom:1.4rem;z-index:150;transform:translate(-50%,30px);opacity:0;padding:.7rem 1.2rem;border-radius:99px;background:var(--ink);color:#fffbe8;font-weight:700;font-size:.88rem;display:flex;gap:.8rem;align-items:center;transition:opacity .4s var(--e),transform .5s var(--e);pointer-events:none;white-space:nowrap}
+#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#toast button{border:0;background:none;color:var(--gold);font:inherit;cursor:pointer;text-decoration:underline}
+.plus{position:absolute;right:1.1rem;bottom:1.1rem;z-index:3;border:0;cursor:pointer}
+.item:hover .plus{transform:none}.item .plus:hover{transform:rotate(90deg) scale(1.1)}.item .plus.ok{background:var(--rose);color:#fff}
+.btn.yel{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.btn.yel:hover{background:#e7b92d;border-color:#e7b92d;box-shadow:0 12px 24px rgba(120,90,0,.28)}.btn.yel.ok{background:var(--blush);border-color:var(--blush);color:var(--rose-d)}
+dialog.drawer{margin:0 0 0 auto;padding:0;max-height:none;height:100dvh;width:min(440px,100%);border-radius:28px 0 0 28px;overflow:hidden;transform:translateX(56px)}
+dialog.drawer[open]{display:flex}dialog.drawer.on{transform:none}
+.cart{display:flex;flex-direction:column;width:100%;min-height:0}
+.chd{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.3rem 1.4rem;background:var(--gold);color:var(--ink)}
+.chd h2{font-size:1.7rem}.chd small{display:block;font:600 .82rem var(--san);opacity:.75}.chd .x{position:static;background:rgba(255,255,255,.6)}
+.cl{flex:1;overflow:auto;list-style:none;margin:0;padding:1rem 1.2rem}
+.ci{display:grid;grid-template-columns:56px 1fr auto;gap:.9rem;align-items:center;padding:.9rem 0;border-bottom:1px solid var(--line);animation:rise .5s var(--e) both}
+.cth{width:56px;aspect-ratio:3/4;border-radius:10px;display:block}.ci b{display:block;font-size:.95rem}.ci small{color:var(--mute);font-size:.8rem}
+.ci select{margin-top:.4rem;padding:.35rem .6rem;border-radius:10px;font-size:.82rem;width:auto}
+.cp2{text-align:right;display:grid;gap:.4rem;justify-items:end}.cp2 b{white-space:nowrap}
+.rm{width:28px;height:28px;border-radius:50%;border:0;background:var(--blush);color:var(--rose-d);cursor:pointer;font-size:1.1rem;line-height:1}
+.cempty{padding:3rem 1rem;text-align:center;color:var(--mute)}.cempty .btn{margin-top:1rem}
+.cft{padding:1rem 1.2rem 1.2rem;border-top:1px solid var(--line);background:#fffdf0}
+.ctot{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.8rem}.ctot b{font:800 1.5rem var(--ser);color:var(--rose-d)}
+.cact{display:grid;gap:.6rem}
+#cform{display:grid;gap:.6rem;margin:.2rem 0 .8rem}#cform[hidden]{display:none}#cform label{display:grid;gap:.25rem;font-weight:700;font-size:.82rem}
+.cclear{border:0;background:none;color:var(--mute);text-decoration:underline;cursor:pointer;font:inherit;font-size:.82rem;justify-self:center}
+.cst{min-height:1.2em;font-weight:700;color:var(--rose-d);font-size:.85rem;text-align:center;margin-bottom:.4rem}
+@media(max-width:760px){#toast{bottom:5.4rem}}
 @media(max-width:1000px){
  .hg{grid-template-columns:1fr 1fr;gap:1.6rem}.hg .tx{grid-column:1/-1;order:-1}.side{grid-template-columns:1fr 1fr}
  .g4{grid-template-columns:repeat(2,1fr)}.pm,.rit,.pv,.feat{grid-template-columns:1fr}.feat{column-gap:0}
@@ -571,7 +603,27 @@ footer{margin-top:5rem}
   </div>
 </div></footer>
 <a class="wab" id="wab" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#i-chat"/></svg><span>Butuh bantuan?</span></a>
-
+<!-- Keranjang -->
+<dialog id="cart" class="drawer" aria-labelledby="cart-t"><div class="cart">
+  <div class="chd"><div><h2 id="cart-t">Keranjang</h2><small id="cart-sub">Belum ada desain</small></div><button class="x" data-close aria-label="Tutup keranjang"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <ul class="cl" id="cl"></ul>
+  <div class="cft" id="cft" hidden>
+    <div class="ctot"><span>Total</span><b id="ctot">Rp 0</b></div>
+    <form id="cform" hidden>
+      <label>Nama<input name="nama" required autocomplete="name"></label>
+      <label>Nomor WhatsApp<input name="wa" type="tel" required inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx"></label>
+      <label>Tanggal acara<input name="tanggal" type="date" required></label>
+      <label>Catatan (opsional)<input name="catatan"></label>
+      <button class="btn yel" type="submit">Kirim pesanan</button>
+    </form>
+    <p class="cst" id="cst" role="status" aria-live="polite"></p>
+    <div class="cact">
+      <a class="btn go" id="cwa" href="#" target="_blank" rel="noopener">Pesan semua lewat WhatsApp<span class="ar"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+      <button class="btn ghost" id="cform-t" type="button">Isi formulir pesanan</button>
+      <button class="cclear" id="cclear" type="button">Kosongkan keranjang</button>
+    </div>
+  </div>
+</div></dialog>
 <!-- Pop-up selamat datang -->
 <dialog id="welcome" aria-labelledby="wl-t"><div class="wl" style="position:relative">
   <button class="x" data-close aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button>
@@ -710,6 +762,60 @@ $("#pv-live").addEventListener("click",()=>{
 dlg.addEventListener("close",()=>{if(live){live=false;$("#pv-thumb").innerHTML=""}});
 $("#pv-form").addEventListener("click",()=>{const id=cur.id;closeDlg(dlg);setTimeout(()=>{setMode("form",id,cd);location.hash="pesan"},340)});
 
+ /* Keranjang */
+let cart=[];try{cart=JSON.parse(localStorage.getItem("cart")||"[]").filter(x=>byId(x.id))}catch{}
+const saveCart=()=>{try{localStorage.setItem("cart",JSON.stringify(cart))}catch{}};
+const line=x=>{const t=byId(x.id),d=dur(x.d);return {t,d,p:harga(t,d)}};
+const total=()=>cart.reduce((s,x)=>s+line(x).p,0);
+const cartText=()=>`Halo ${CONFIG.brand}, saya mau pesan ${cart.length} undangan:\n`+cart.map((x,i)=>{const l=line(x);return `${i+1}. ${l.t.nama}, masa aktif ${l.d.label} (${rp(l.p)})`}).join("\n")+`\nTotal: ${rp(total())}`;
+function markAdd(){$$("[data-add]").forEach(b=>{const on=cart.some(x=>x.id===b.dataset.add);b.classList.toggle("ok",on);b.textContent=on?"\u2713":"+"})}
+function syncPvCart(){const b=$("#pv-cart");if(!b||!cur)return;const on=cart.some(x=>x.id===cur.id);b.classList.toggle("ok",on);b.textContent=on?"Sudah di keranjang":"Tambah ke keranjang"}
+function renderCart(){
+  const n=cart.length;$("#cc").textContent=n;$("#cartbtn").dataset.n=n;$("#cart-sub").textContent=n?`${n} desain`:"Belum ada desain";
+  $("#cl").innerHTML=n?cart.map((x,i)=>{const {t,d,p}=line(x);return `<li class="ci" style="animation-delay:${i*50}ms"><span class="cth" style="background:linear-gradient(160deg,${t.warna[0]},${t.warna[1]})"></span><div><b>${t.nama}</b><small>${t.tags.join(", ")}</small><br><select data-cd="${t.id}" aria-label="Masa aktif ${t.nama}">${DURASI.map(o=>`<option value="${o.id}"${o.id===d.id?" selected":""}>${o.label}</option>`).join("")}</select></div><div class="cp2"><b>${rp(p)}</b><button class="rm" data-rm="${t.id}" aria-label="Hapus ${t.nama}">&times;</button></div></li>`}).join(""):`<li class="cempty">Keranjang masih kosong.<br><button class="btn go" type="button" data-cgo>Lihat katalog<span class="ar">${ic("arrow")}</span></button></li>`;
+  $("#ctot").textContent=rp(total());$("#cft").hidden=!n;$("#cwa").href=n?waUrl(cartText()):"#";markAdd();syncPvCart();
+}
+let tt;function toast(msg,act){let e=$("#toast");if(!e){e=document.createElement("div");e.id="toast";e.setAttribute("role","status");document.body.append(e)}e.textContent=msg;if(act){const b=document.createElement("button");b.type="button";b.textContent=act.t;b.onclick=()=>{act.f();e.classList.remove("on")};e.append(b)}e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),3200)}
+const openCart=()=>{if(!$("#cart").open)openDlg($("#cart"))};
+function fly(from){
+  const to=$("#cartbtn"),bump=()=>{to.classList.remove("bump");void to.offsetWidth;to.classList.add("bump")};
+  if(still||!from||!from.getBoundingClientRect)return bump();
+  const a=from.getBoundingClientRect(),b=to.getBoundingClientRect(),d=document.createElement("i");d.className="fly";
+  d.style.cssText=`left:${a.left+a.width/2-9}px;top:${a.top+a.height/2-9}px`;document.body.append(d);
+  d.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:`translate(${b.left+b.width/2-a.left-a.width/2}px,${b.top+b.height/2-a.top-a.height/2}px) scale(.4)`,opacity:.9}],{duration:750,easing:"cubic-bezier(.5,-.2,.3,1)"}).onfinish=()=>{d.remove();bump()};
+}
+function addCart(id,d,from){
+  if(cart.some(x=>x.id===id)){toast("Sudah ada di keranjang",{t:"Lihat",f:openCart});return}
+  cart.push({id,d});saveCart();renderCart();fly(from);toast(`${byId(id).nama} ditambahkan`,{t:"Lihat keranjang",f:openCart});
+}
+const _op=openPv;openPv=id=>{_op(id);syncPvCart()};
+const _rg=renderGrid;renderGrid=()=>{_rg();markAdd()};
+$("#cartbtn").addEventListener("click",openCart);
+$("#pv-cart").addEventListener("click",e=>addCart(cur.id,cd,e.currentTarget));
+document.addEventListener("click",e=>{
+  const a=e.target.closest("[data-add]");if(a){addCart(a.dataset.add,DURASI[0].id,a);return}
+  const r=e.target.closest("[data-rm]");if(r){cart=cart.filter(x=>x.id!==r.dataset.rm);saveCart();renderCart();return}
+  if(e.target.closest("[data-cgo]")){closeDlg($("#cart"));setTimeout(()=>{location.hash="katalog"},340)}
+});
+$("#cl").addEventListener("change",e=>{const s=e.target.closest("[data-cd]");if(!s)return;const x=cart.find(i=>i.id===s.dataset.cd);if(x){x.d=s.value;saveCart();renderCart()}});
+$("#cclear").addEventListener("click",()=>{cart=[];saveCart();renderCart()});
+$("#cform-t").addEventListener("click",()=>{const f=$("#cform");f.hidden=!f.hidden;$("#cform-t").textContent=f.hidden?"Isi formulir pesanan":"Tutup formulir";if(!f.hidden)f.querySelector("input").focus()});
+$("#cform").addEventListener("submit",async e=>{
+  e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),st=$("#cst"),btn=e.target.querySelector("[type=submit]");
+  const wa=waUrl(`${cartText()}\nNama: ${f.nama}\nWhatsApp: ${f.wa}\nTanggal acara: ${f.tanggal}\nCatatan: ${f.catatan||"-"}`);
+  if(!CONFIG.formEndpoint){window.open(wa,"_blank","noopener");st.textContent="Data pesanan sudah disiapkan di WhatsApp. Tekan kirim di sana.";return}
+  btn.disabled=true;st.textContent="Mengirim pesanan...";const base=Date.now().toString(36)+Math.random().toString(36).slice(2,6),n=cart.length;
+  try{
+    for(const x of [...cart]){const l=line(x);
+      const r=await fetch(CONFIG.formEndpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({rid:base+"-"+x.id,nama:f.nama,wa:f.wa,tema:l.t.nama,durasi:l.d.label,harga:l.p,tanggal:f.tanggal,catatan:(f.catatan||"")+(n>1?` [paket ${n} desain]`:"")})});
+      const j=await r.json();if(!j.ok)throw new Error(j.error||"Server menolak pesanan");
+      cart=cart.filter(i=>i!==x);saveCart();renderCart();
+    }
+    st.textContent="Pesanan terkirim. Kami akan menghubungi Anda lewat WhatsApp.";e.target.reset();e.target.hidden=true;$("#cform-t").textContent="Isi formulir pesanan";
+  }catch(err){console.error(err);st.textContent="Pesanan belum terkirim ("+err.message+"). Gunakan tombol WhatsApp di bawah."}
+  btn.disabled=false;
+});
+renderCart();
 /* Masa aktif */
 $("#plans").innerHTML=DURASI.map((d,i)=>`<li class="plan rv" style="--i:${i}"><h3>${d.label}</h3><p class="hari">Aktif ${d.hari} hari</p><p>${d.ket}</p><strong>${d.tambah?"Tambah "+rp(d.tambah):"Termasuk di harga tema"}</strong></li>`).join("");
 
