@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f1da">
-<title>InviTea | Design your own special memoir</title>
-<meta name="description" content="Katalog desain undangan pernikahan digital. Coba langsung, pilih masa aktif 2 minggu atau 1 bulan, lalu pesan lewat WhatsApp atau formu.">
-<meta property="og:title" content="InviTea | Design your own special memoir">
+<title>Undangan Bahagia | Desain Undangan Pernikahan Digital</title>
+<meta name="description" content="Katalog desain undangan pernikahan digital. Coba langsung, pilih masa aktif 2 minggu atau 1 bulan, lalu pesan lewat WhatsApp atau formulir.">
+<meta property="og:title" content="Undangan Bahagia | Desain Undangan Pernikahan Digital">
 <meta property="og:image" content="assets/og-cover.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💍%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,16 +37,7 @@ section{padding:5rem 0}
 header{position:sticky;top:0;z-index:20;background:rgba(246,241,218,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .r1{display:flex;align-items:center;gap:1.2rem;height:66px}
 .logo{font:900 1.55rem var(--ser);color:var(--ink);text-decoration:none;display:flex;gap:.5rem;align-items:center}
-/* Logo animasi: teh dituang (looping 5 detik) */
-.tea{width:1.6em;height:1.6em;flex:none}
-.tea .pot{transform-origin:16px 14px;animation:tPot 5s ease-in-out infinite}
-.tea .stream{stroke-dasharray:100;stroke-dashoffset:100;animation:tStream 5s ease-in-out infinite}
-.tea .fill{transform:translateY(1.5px);animation:tFill 5s ease-in-out infinite}
-.tea .steam{opacity:0;animation:tSteam 5s ease-in-out infinite}
-@keyframes tPot{0%{transform:rotate(0)}14%,70%{transform:rotate(40deg)}82%,100%{transform:rotate(0)}}
-@keyframes tStream{0%,14%{stroke-dashoffset:100}22%,66%{stroke-dashoffset:0}74%,100%{stroke-dashoffset:-100}}
-@keyframes tFill{0%,20%{transform:translateY(12px);opacity:1}70%,92%{transform:translateY(1.5px);opacity:1}98%,100%{transform:translateY(1.5px);opacity:0}}
-@keyframes tSteam{0%,70%{opacity:0;transform:translateY(0)}80%{opacity:.8}92%,100%{opacity:0;transform:translateY(-2px)}}
+.logo .i{color:var(--rose);width:1.15em;height:1.15em}
 .srch{position:relative;flex:1;max-width:430px;margin-left:auto}
 .srch input{padding:.62rem 3.2rem .62rem 1.2rem;border-radius:99px;border:1.5px solid var(--line);background:#fffdf0;font-size:.9rem}
 .srch button{position:absolute;right:4px;top:4px;width:34px;height:34px;border-radius:50%;border:0;background:var(--rose);color:#fff;cursor:pointer;display:grid;place-items:center}
@@ -236,7 +227,9 @@ html{overflow-x:clip}
 .plus{color:var(--ink)}.wab{color:var(--ink);box-shadow:0 10px 26px rgba(120,90,0,.3)}
 .hb{padding:3.6rem 0 8rem}
 .hg{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,.5fr);gap:2.6rem}
-/* idle daun & teh */
+
+
+/* idle daun & teh: satu elemen per benda, hanya transform/translate/rotate (komposit GPU) */
 .idle{position:absolute;inset:0;z-index:0;pointer-events:none}
 .id{position:absolute;left:var(--x);top:var(--y);width:var(--s);transform-origin:50% 20%;animation-duration:var(--tx);animation-timing-function:linear;animation-delay:var(--d);animation-iteration-count:infinite}
 .p1{animation-name:d1}.p2{animation-name:d2}.p3{animation-name:d3}.p4{animation-name:d4}.rev{animation-direction:reverse}
@@ -298,7 +291,7 @@ footer{margin-top:5rem}
 .curtain.out.bw{transform:translateX(101%)}
 .curtain .i{width:52px;height:52px;color:var(--gold);fill:var(--gold)}
 .curtain p{font:italic 800 2.8rem var(--ser);margin-top:.4rem}
- /* ===== keranjang kuning ===== */
+/* ===== keranjang kuning ===== */
 .cartbtn{position:relative;width:44px;height:44px;border-radius:50%;border:0;background:var(--gold);color:var(--ink);cursor:pointer;display:grid;place-items:center;flex:none;box-shadow:0 6px 16px rgba(120,90,0,.28);transition:transform .4s var(--e)}
 .cartbtn:hover{transform:translateY(-2px) rotate(-6deg)}.cartbtn .i{width:1.3em;height:1.3em}
 .cartbtn b{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--rose);color:#fff;font:700 .72rem/20px var(--san);text-align:center}
@@ -330,6 +323,51 @@ dialog.drawer[open]{display:flex}dialog.drawer.on{transform:none}
 .cclear{border:0;background:none;color:var(--mute);text-decoration:underline;cursor:pointer;font:inherit;font-size:.82rem;justify-self:center}
 .cst{min-height:1.2em;font-weight:700;color:var(--rose-d);font-size:.85rem;text-align:center;margin-bottom:.4rem}
 @media(max-width:760px){#toast{bottom:5.4rem}}
+/* ===== paket, add-on, musik, ilustrasi ===== */
+.btn[hidden]{display:none}
+.sh3{font-size:1.35rem;margin:2.6rem 0 1rem}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem}
+.pkc{position:relative;display:flex;flex-direction:column;text-align:left;padding:1.6rem 1.4rem;border-radius:24px;border:2px solid var(--line);background:#fffdf0;cursor:pointer;color:var(--ink);font:inherit;transition:transform .5s var(--e),border-color .3s,box-shadow .5s var(--e)}
+.pkc:hover{transform:translateY(-5px);box-shadow:0 18px 34px rgba(60,70,20,.14)}
+.pkc.on{border-color:var(--rose);background:#fff}
+.pkc h4{font:800 1.5rem var(--ser);margin:0}.pkc .pr{font-weight:700;color:var(--rose-d);margin:.2rem 0 .5rem}.pkc .kt{font-size:.9rem;color:var(--mute)}
+.pkc ul{list-style:none;padding:0;margin:1rem 0 1.4rem;display:grid;gap:.4rem;font-size:.92rem;flex:1}
+.pkc li{display:flex;gap:.5rem;align-items:center}.pkc li .i{color:var(--rose);width:1.1em;height:1.1em}
+.pkc .sel{align-self:stretch;text-align:center;padding:.65rem;border-radius:99px;font-weight:700;border:1.5px solid var(--rose);color:var(--rose-d)}
+.pkc.on .sel{background:var(--rose);color:#fffbe8}
+.pkc .badge{top:-.7rem;right:1.2rem}
+.ad{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:.9rem}
+.adc{display:grid;grid-template-columns:auto 1fr auto;gap:.9rem;align-items:center;padding:1.1rem 1.2rem;border-radius:18px;border:2px solid var(--line);background:#fffdf0;cursor:pointer;transition:border-color .3s,background .3s}
+.adc.on{border-color:var(--rose);background:#fff}.adc b{display:block}.adc small{display:block;color:var(--mute);font-size:.84rem;line-height:1.45}
+.adc em{font-style:normal;font-weight:700;font-size:.84rem;color:var(--rose-d);text-align:right}
+.adc input{position:absolute;opacity:0;width:1px;height:1px}
+.adc .sw{width:42px;height:24px;border-radius:99px;background:var(--line);position:relative;transition:background .3s}
+.adc .sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.25);transition:transform .35s var(--e)}
+.adc input:checked+.sw{background:var(--rose)}.adc input:checked+.sw::after{transform:translateX(18px)}
+.adc input:focus-visible+.sw{outline:3px solid var(--rose-d);outline-offset:2px}
+.ms{list-style:none;padding:0;margin:0;display:grid;gap:.7rem}
+.msc{display:flex;gap:1rem;align-items:center;padding:.8rem 1.1rem;border-radius:18px;border:2px solid var(--line);background:#fffdf0}
+.msc.on{border-color:var(--rose);background:#fff}
+.msc .pl{width:42px;height:42px;border-radius:50%;border:0;background:var(--gold);color:var(--ink);cursor:pointer;flex:none;font-size:.9rem}
+.msc .pl:disabled{opacity:.35;cursor:default}
+.msc label{display:flex;gap:.8rem;align-items:center;flex:1;cursor:pointer}.msc input{width:auto;accent-color:var(--rose)}
+.msc b{display:block}.msc small{color:var(--mute)}
+.eq{display:flex;align-items:flex-end;gap:3px;height:18px;opacity:0}.eq i{width:4px;height:100%;border-radius:2px;background:var(--rose);transform-origin:bottom;transform:scaleY(.3)}
+.msc.main .eq{opacity:1}.msc.main .eq i{animation:eq .7s ease-in-out infinite alternate}.msc.main .eq i:nth-child(2){animation-delay:-.35s}.msc.main .eq i:nth-child(3){animation-delay:-.55s}
+@keyframes eq{to{transform:scaleY(1)}}
+.psum{position:sticky;bottom:1rem;z-index:5;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;margin-top:2.4rem;padding:1.1rem 1.4rem;border-radius:22px;background:var(--ink);color:#fffbe8;box-shadow:0 18px 40px rgba(40,50,10,.3)}
+.psum small{display:block;opacity:.75}.psum b{font:800 1.6rem var(--ser);color:var(--gold)}.psum span{display:block;font-size:.84rem;opacity:.85}
+.psum .btn{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.copt{font-size:.82rem;color:var(--mute);margin-bottom:.6rem}.lnkb{border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--rose-d);text-decoration:underline;cursor:pointer}
+.ilv{display:grid;gap:.7rem}.ilm{aspect-ratio:1;border-radius:18px;overflow:hidden;display:grid;place-items:center;padding:1rem}
+.ilm img{width:100%;height:100%;object-fit:contain;animation:rise .6s var(--e) both}.ilc{text-align:center;font-weight:700}
+.ilt{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap}.ilt button{width:62px;height:62px;border-radius:12px;border:3px solid transparent;padding:4px;cursor:pointer}
+.ilt button.on{border-color:var(--rose)}.ilt img{width:100%;height:100%;object-fit:contain}
+.psum{flex-wrap:nowrap;padding:.8rem 1.1rem}.psum>div{min-width:0}.psum b{font-size:1.3rem}.psum span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.psum .btn{flex:none;padding:.3rem .3rem .3rem 1.1rem}.psum .btn .ar{width:32px;height:32px;background:var(--ink);color:var(--gold)}
+body:has(#v-paket:not([hidden])) .wab{display:none}
+@media(max-width:1000px) and (min-width:761px){nav a{padding:.5rem .55rem;font-size:.82rem}.r2>.btn{display:none}}
+@media(max-width:760px){nav a{font-size:.6rem;padding:.35rem .2rem}.psum{bottom:4.6rem}}
 @media(max-width:1000px){
  .hg{grid-template-columns:1fr 1fr;gap:1.6rem}.hg .tx{grid-column:1/-1;order:-1}.side{grid-template-columns:1fr 1fr}
  .g4{grid-template-columns:repeat(2,1fr)}.pm,.rit,.pv,.feat{grid-template-columns:1fr}.feat{column-gap:0}
@@ -338,12 +376,6 @@ dialog.drawer[open]{display:flex}dialog.drawer.on{transform:none}
  section{padding:3.8rem 0}.pv{padding:1.2rem;gap:1.2rem}.pv h2{padding-right:2.5rem}.pv .thumb{max-width:230px;margin-inline:auto}
 }
 @media(max-width:760px){
- nav{position:fixed; ...}
- ...
- .item .thumb h3{font-size:1.05rem}.item .thumb small,.item .thumb span{font-size:.55rem}.cv{padding:1.2rem 1rem 0}.cv .thumb{width:86%}.grid{gap:1rem}
- .fg{gap:1.8rem 1.2rem}.fg>*{min-width:0}
- .fg>div:first-child,.fg>.nl{grid-column:1/-1}
- .nl .btn{white-space:normal}
  nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fffdf0;border-top:1px solid var(--line);justify-content:space-around;padding:.4rem .3rem calc(.4rem + env(safe-area-inset-bottom,0px))}
  nav a{flex-direction:column;gap:.15rem;font-size:.66rem;padding:.35rem .4rem;border-radius:10px}
  header{backdrop-filter:none;background:var(--bg)}.r2{padding:0}.r2>.btn,.top-l span{display:none}.r1{gap:.7rem}.logo{font-size:1.3rem}
@@ -355,29 +387,6 @@ dialog.drawer[open]{display:flex}dialog.drawer.on{transform:none}
  .item .thumb h3{font-size:1.05rem}.item .thumb small,.item .thumb span{font-size:.55rem}.cv{padding:1.2rem 1rem 0}.cv .thumb{width:86%}.grid{gap:1rem}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
- /* Footer baru */
-.ft{margin-top:5rem;padding:3.6rem 0 calc(6rem + env(safe-area-inset-bottom,0px));background:#f9f4de;border-top:1px solid var(--line);color:#4a4f2c;font-size:.95rem}
-.ft-in{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr)) minmax(0,1.3fr);gap:2.4rem 2rem}
-.ft .logo{margin:0 0 .9rem}
-.ft-brand p{max-width:36ch;line-height:1.7;overflow-wrap:anywhere}
-.ft-h{font:800 .78rem var(--san);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin:0 0 .6rem}
-.ft ul{list-style:none;margin:0;padding:0}
-.ft li a{display:flex;align-items:center;min-height:44px;margin:0;color:#4a4f2c;font-weight:500;text-decoration:none}
-.ft li a:hover{color:var(--rose-d);text-decoration:underline;text-underline-offset:5px}
-.ft-cta p{margin:0 0 1rem;max-width:30ch;line-height:1.7}
-.ft .btn{margin:0;max-width:100%}
-.ft .btn:hover{color:#fffbe8}
-.ft-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4rem 1rem;margin-top:2.4rem;padding-top:1.2rem;border-top:1px solid var(--line);font-size:.85rem}
-.ft-bar p{margin:0}
-.ft-top{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:0 .2rem;border:0;background:none;color:var(--ink);font-weight:700;cursor:pointer}
-.ft-top .i{width:1em;height:1em;transform:rotate(-45deg)}
-.ft-top:hover{color:var(--rose-d)}
-@media(max-width:1000px){.ft-in{grid-template-columns:repeat(3,minmax(0,1fr))}.ft-brand{grid-column:1/-1}}
-@media(max-width:760px){
- .ft{padding:2.6rem 0 calc(8.5rem + env(safe-area-inset-bottom,0px))}
- .ft-in{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.8rem 1.2rem}
- .ft-cta{grid-column:1/-1}
-}
 </style>
 </head>
 <body>
@@ -411,21 +420,7 @@ dialog.drawer[open]{display:flex}dialog.drawer.on{transform:none}
 <div id="prog" aria-hidden="true"></div>
 <header>
   <div class="wrap r1">
-    <a class="logo" href="#beranda"><svg class="tea" viewBox="0 0 48 48" aria-hidden="true">
-  <defs><clipPath id="cupClip"><path d="M22 31h16v3a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7z"/></clipPath></defs>
-  <rect width="48" height="48" rx="14" fill="#6b7a2c"/>
-  <g clip-path="url(#cupClip)"><rect class="fill" x="21" y="31" width="18" height="12" fill="#f0a93b"/></g>
-  <path d="M21 30h18v4a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8z" fill="none" stroke="#f6f1da" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M39 32h1.5a2.5 2.5 0 0 1 0 5H38.5" fill="none" stroke="#f6f1da" stroke-width="1.6" stroke-linecap="round"/>
-  <path class="steam" d="M32 27c-1.5-1.5 1.5-3 0-4.5M36 27c-1.5-1.5 1.5-3 0-4.5" fill="none" stroke="#f6f1da" stroke-width="1.2" stroke-linecap="round"/>
-  <path class="stream" d="M28.4 18.5V38" pathLength="100" fill="none" stroke="#f0a93b" stroke-width="1.8" stroke-linecap="round"/>
-  <g class="pot">
-    <path d="M9.4 10.5c-4.5 0-4.5 7.5 0 7.5" fill="none" stroke="#f6f1da" stroke-width="1.6" stroke-linecap="round"/>
-    <path d="M21.5 11.5l6-3.5 1 1.7-5.5 4.8z" fill="#f6f1da"/>
-    <ellipse cx="16" cy="14" rx="7" ry="6" fill="#f6f1da"/>
-    <circle cx="16" cy="7.6" r="1.3" fill="#f6f1da"/>
-  </g>
-</svg>InviTea</a>
+    <a class="logo" href="#beranda"><svg class="i"><use href="#i-heart"/></svg>Undangan Bahagia</a>
     <form class="srch" id="sf" role="search"><input id="q" type="search" placeholder="Cari desain, mis. floral" aria-label="Cari desain" autocomplete="off"><button type="submit" aria-label="Cari"><svg class="i"><use href="#i-search"/></svg></button></form>
     <a class="top-l" href="#katalog" data-tag="Favorit"><svg class="i"><use href="#i-heart"/></svg><span>Favorit</span> (<b id="fc">0</b>)</a>
     <button class="cartbtn" id="cartbtn" type="button" aria-label="Buka keranjang" data-n="0"><svg class="i"><use href="#i-cart"/></svg><b id="cc">0</b></button>
@@ -435,6 +430,7 @@ dialog.drawer[open]{display:flex}dialog.drawer.on{transform:none}
       <span class="ind" id="ind" aria-hidden="true"></span>
       <a href="#beranda" data-go="beranda"><svg class="i"><use href="#i-home"/></svg>Beranda</a>
       <a href="#katalog" data-go="katalog"><svg class="i"><use href="#i-grid"/></svg>Katalog</a>
+      <a href="#paket" data-go="paket"><svg class="i"><use href="#i-gift"/></svg>Paket</a>
       <a href="#cara" data-go="cara"><svg class="i"><use href="#i-sparkle"/></svg>Cara kerja</a>
       <a href="#masa-aktif" data-go="masa-aktif"><svg class="i"><use href="#i-clock"/></svg>Masa aktif</a>
       <a href="#pesan" data-go="pesan"><svg class="i"><use href="#i-chat"/></svg>Pesan</a>
@@ -447,12 +443,12 @@ dialog.drawer[open]{display:flex}dialog.drawer.on{transform:none}
 <section class="view home" id="v-beranda">
   <div class="hb"><div class="wrap hg">
     <div class="cwrap"><div id="c1"></div>
-      <svg class="stk" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#f2c744"/><path id="cp" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0" fill="none"/><text font-size="10" font-weight="800" letter-spacing="2" fill="#2f3414"><textPath href="#cp">DENGAN CINTA &#8226; UNTUK KEBAHAGIAAN &#8226; </textPath></text><path d="M60 50c-4-7-15-3-11 6 3 5 11 10 11 10s8-5 11-10c4-9-7-13-11-6z" fill="#6b7a2c"/></svg>
+      <svg class="stk" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#f2c744"/><path id="cp" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0" fill="none"/><text font-size="10" font-weight="800" letter-spacing="2" fill="#2f3414"><textPath href="#cp">DENGAN CINTA &#8226; UNTUK ANDA &#8226; </textPath></text><path d="M60 50c-4-7-15-3-11 6 3 5 11 10 11 10s8-5 11-10c4-9-7-13-11-6z" fill="#6b7a2c"/></svg>
     </div>
     <div class="tx">
-      <p class="eb">Online Wedding InviTeation</p>
-      <h1>Buat undangan yang berkesan untuk hari bahagiamu.</h1>
-      <p class="sub">Desain elegan yang bisa kamu lihat preview langsungnya, siap dibagikan dalam 1 sampai 2 hari kerja.</p>
+      <p class="eb">Undangan pernikahan digital</p>
+      <h1>Undangan cantik untuk hari bahagia.</h1>
+      <p class="sub">Desain elegan yang bisa dicoba langsung, siap dibagikan dalam 1 sampai 2 hari kerja.</p>
       <span class="offer" id="offer"></span><br>
       <a class="btn go" href="#katalog" data-tag="Semua">LIHAT KATALOG<span class="ar"><svg class="i"><use href="#i-arrow"/></svg></span></a>
     </div>
@@ -464,7 +460,7 @@ dialog.drawer[open]{display:flex}dialog.drawer.on{transform:none}
       <div class="sec-head rv"><p class="eb">Pilih gayamu</p><h2>Undangan seperti apa yang kamu impikan?</h2></div>
       <div class="tiles" id="tiles"></div>
     </div>
-    <div class="sh rv"><h2>Desain paling laris</h2><a class="btn go" href="#katalog" data-tag="Semua">LIHAT SEMUA<span class="ar"><svg class="i"><use href="#i-arrow"/></svg></span></a></div>
+    <div class="sh rv"><h2>Desain terlaris</h2><a class="btn go" href="#katalog" data-tag="Semua">LIHAT SEMUA<span class="ar"><svg class="i"><use href="#i-arrow"/></svg></span></a></div>
     <div class="grid g4" id="best"></div>
   </div></div>
 
@@ -476,10 +472,10 @@ dialog.drawer[open]{display:flex}dialog.drawer.on{transform:none}
   </div></div>
 
   <div class="blk"><div class="wrap">
-    <div class="sec-head rv"><p class="eb">Janji kami</p><h2>Tidak banyak basa basi, langsung otw dikerjakan.</h2></div>
+    <div class="sec-head rv"><p class="eb">Janji kami</p><h2>Tanpa mantra rahasia, hanya kerja yang jujur.</h2></div>
     <div class="pm">
       <div>
-        <div class="pc y rv"><h3>Bingung memilih desainnya?</h3><p>Ceritakan kebutuhanmu, kami bantu pilihkan desain yang paling cocok. Konsultasi gratis lhoo.</p><a class="btn go" id="ask" href="#" target="_blank" rel="noopener">TANYA SEKARANG<span class="ar"><svg class="i"><use href="#i-arrow"/></svg></span></a></div>
+        <div class="pc y rv"><h3>Bingung memilih?</h3><p>Ceritakan kebutuhanmu, kami bantu pilihkan desain yang paling cocok. Konsultasi gratis.</p><a class="btn go" id="ask" href="#" target="_blank" rel="noopener">TANYA SEKARANG<span class="ar"><svg class="i"><use href="#i-arrow"/></svg></span></a></div>
         <div class="pc l rv" style="--i:1"><h3>Coba seperti tamu</h3><p>Buka contoh undangan lengkap dengan sampul, hitung mundur, dan RSVP.</p><a class="btn go" id="demo1" href="#" target="_blank" rel="noopener">COBA LANGSUNG<span class="ar"><svg class="i"><use href="#i-arrow"/></svg></span></a></div>
       </div>
       <div class="gall" id="gall"></div>
@@ -487,9 +483,9 @@ dialog.drawer[open]{display:flex}dialog.drawer.on{transform:none}
   </div></div>
 
   <div class="rit">
-    <div class="rl rv"><p class="eb">Semudah ini lho</p><h2>Punya undangan pernikahan cuma dengan empat langkah.</h2><p>Pilih desain, kirim data, cek draf, lalu bagikan tautannya ke semua tamu.</p><a class="lnk" href="#cara">Lihat cara kerja</a></div>
+    <div class="rl rv"><p class="eb">Semudah ini</p><h2>Punya undangan dalam empat langkah.</h2><p>Pilih desain, kirim data, cek draf, lalu bagikan tautannya ke semua tamu.</p><a class="lnk" href="#cara">Lihat cara kerja</a></div>
     <div class="rr rv" style="--i:1">
-      <svg class="cir" viewBox="0 0 150 150" aria-hidden="true"><path id="cp2" d="M75 75m-58 0a58 58 0 1 1 116 0a58 58 0 1 1-116 0" fill="none"/><text font-size="11" font-weight="800" letter-spacing="2.4" fill="#2f3414"><textPath href="#cp2">INVITEA &#8226; POURING LOVE &#8226; WARMFUL VIBES &#8226; </textPath></text><path d="M75 66c-5-9-19-4-14 8 4 7 14 13 14 13s10-6 14-13c5-12-9-17-14-8z" fill="#6b7a2c"/></svg>
+      <svg class="cir" viewBox="0 0 150 150" aria-hidden="true"><path id="cp2" d="M75 75m-58 0a58 58 0 1 1 116 0a58 58 0 1 1-116 0" fill="none"/><text font-size="11" font-weight="800" letter-spacing="2.4" fill="#2f3414"><textPath href="#cp2">UNDANGAN BAHAGIA &#8226; DENGAN CINTA &#8226; </textPath></text><path d="M75 66c-5-9-19-4-14 8 4 7 14 13 14 13s10-6 14-13c5-12-9-17-14-8z" fill="#6b7a2c"/></svg>
       <b>Ikuti perjalanan kami</b>
       <a class="lnk" id="ig" href="#" target="_blank" rel="noopener">Hubungi kami</a>
     </div>
@@ -502,13 +498,21 @@ dialog.drawer[open]{display:flex}dialog.drawer.on{transform:none}
   <div class="chips" id="chips" role="group" aria-label="Filter gaya"></div>
   <div class="grid" id="grid"></div>
   <div class="custom rv">
-    <div><h2>Masih belum nemu yang cocok?</h2><p>Nanti kami bakal membuatkan undangan eksklusif dan sesuai keinginan Anda.</p></div>
+    <div><h2>Tidak ada yang pas di hati?</h2><p>Tim desain kami bisa membuatkan undangan khusus dengan warna, ilustrasi, dan suasana sesuai keinginan Anda.</p></div>
     <a class="btn go" id="wa-custom" href="#" target="_blank" rel="noopener">Konsultasi desain custom<span class="ar"><svg class="i"><use href="#i-arrow"/></svg></span></a>
   </div>
 </div></section>
 
+<section class="view" id="v-paket" hidden><div class="wrap">
+  <div class="sec-head rv"><p class="eb">Atur pesananmu</p><h2>Paket, add-on, dan musik</h2><p>Pilih bundling, tambah fitur, dan dengarkan musiknya. Pilihan ini berlaku untuk tiap undangan yang kamu pesan.</p></div>
+  <h3 class="sh3">1. Pilih bundling</h3><div class="pk" id="pk" role="radiogroup" aria-label="Bundling"></div>
+  <h3 class="sh3">2. Tambah add-on</h3><div class="ad" id="ad"></div>
+  <h3 class="sh3">3. Pilih musik latar</h3><ul class="ms" id="ms"></ul><p class="note" id="ms-note" role="status"></p>
+  <div class="psum"><div><small>Tambahan per undangan</small><b id="psum"></b><span id="plist"></span></div><a class="btn go" href="#katalog" data-tag="Semua">Pilih desain<span class="ar"><svg class="i"><use href="#i-arrow"/></svg></span></a></div>
+</div></section>
+
 <section class="alt view" id="v-cara" hidden><div class="wrap">
-  <div class="sec-head rv"><h2>Dari pilih desain sampai undanganmu terkirim</h2></div>
+  <div class="sec-head rv"><h2>Dari pilih desain sampai undangan terkirim</h2></div>
   <ol class="steps">
     <li class="rv" style="--i:0"><span class="dot"><svg class="i"><use href="#i-grid"/></svg></span><h3>Pilih desain</h3><p>Buka pratinjau, coba langsung, lalu tentukan masa aktif.</p></li>
     <li class="rv" style="--i:1"><span class="dot"><svg class="i"><use href="#i-file"/></svg></span><h3>Kirim data</h3><p>Nama, tanggal, lokasi, dan foto lewat WhatsApp atau formulir.</p></li>
@@ -526,12 +530,12 @@ dialog.drawer[open]{display:flex}dialog.drawer.on{transform:none}
 </div></section>
 
 <section class="view" id="v-masa-aktif" hidden><div class="wrap">
-  <div class="sec-head rv"><h2>Pilih masa aktif undangan</h2><p>Undangan akan terus ada selama masa aktif yang kamu pilih, dihitung sejak hari pertama undangan dipublikasikan. Setelah itu halaman undangan otomatis menampilkan notifikasi berakhir.</p></div>
+  <div class="sec-head rv"><h2>Pilih masa aktif undangan</h2><p>Undangan tayang selama masa aktif yang Anda pilih, dihitung sejak hari undangan dipublikasikan. Setelah itu halaman otomatis menampilkan pemberitahuan berakhir.</p></div>
   <ul class="plans" id="plans"></ul>
 </div></section>
 
 <section class="order view" id="v-pesan" hidden><div class="wrap">
-  <div class="sec-head rv"><h2>Pesan undanganmu</h2><p>Pilih cara yang paling nyaman untuk kamu.</p></div>
+  <div class="sec-head rv"><h2>Pesan undangan Anda</h2><p>Pilih cara yang paling nyaman untuk Anda.</p></div>
   <div class="modes" role="tablist" aria-label="Cara memesan">
     <button class="mode" role="tab" id="tab-chat" aria-controls="p-chat" aria-selected="true" data-mode="chat"><svg class="i"><use href="#i-chat"/></svg><span><b>Chat WhatsApp</b><small>Tanya dulu, jawaban cepat</small></span></button>
     <button class="mode" role="tab" id="tab-form" aria-controls="p-form" aria-selected="false" data-mode="form"><svg class="i"><use href="#i-file"/></svg><span><b>Isi formulir</b><small>Kirim data lengkap sekaligus</small></span></button>
@@ -556,58 +560,20 @@ dialog.drawer[open]{display:flex}dialog.drawer.on{transform:none}
 </div></section>
 </main>
 
-<footer class="ft"><div class="wrap">
-  <div class="ft-in">
-    <div class="ft-brand">
-      <a class="logo" href="#beranda"><svg class="tea" viewBox="0 0 48 48" aria-hidden="true">
-  <defs><clipPath id="cupClip2"><path d="M22 31h16v3a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7z"/></clipPath></defs>
-  <rect width="48" height="48" rx="14" fill="#6b7a2c"/>
-  <g clip-path="url(#cupClip2)"><rect class="fill" x="21" y="31" width="18" height="12" fill="#f0a93b"/></g>
-  <path d="M21 30h18v4a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8z" fill="none" stroke="#f6f1da" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M39 32h1.5a2.5 2.5 0 0 1 0 5H38.5" fill="none" stroke="#f6f1da" stroke-width="1.6" stroke-linecap="round"/>
-  <path class="steam" d="M32 27c-1.5-1.5 1.5-3 0-4.5M36 27c-1.5-1.5 1.5-3 0-4.5" fill="none" stroke="#f6f1da" stroke-width="1.2" stroke-linecap="round"/>
-  <path class="stream" d="M28.4 18.5V38" pathLength="100" fill="none" stroke="#f0a93b" stroke-width="1.8" stroke-linecap="round"/>
-  <g class="pot">
-    <path d="M9.4 10.5c-4.5 0-4.5 7.5 0 7.5" fill="none" stroke="#f6f1da" stroke-width="1.6" stroke-linecap="round"/>
-    <path d="M21.5 11.5l6-3.5 1 1.7-5.5 4.8z" fill="#f6f1da"/>
-    <ellipse cx="16" cy="14" rx="7" ry="6" fill="#f6f1da"/>
-    <circle cx="16" cy="7.6" r="1.3" fill="#f6f1da"/>
-  </g>
-</svg>InviTea</a>
-      <p id="foot-about"></p>
-    </div>
-    <div class="ft-col" role="navigation" aria-labelledby="ft-j">
-      <h2 class="ft-h" id="ft-j">Jelajahi</h2>
-      <ul>
-        <li><a href="#katalog" data-tag="Semua">Katalog desain</a></li>
-        <li><a href="#cara">Cara kerja</a></li>
-        <li><a href="#masa-aktif">Masa aktif</a></li>
-      </ul>
-    </div>
-    <div class="ft-col" role="navigation" aria-labelledby="ft-b">
-      <h2 class="ft-h" id="ft-b">Bantuan</h2>
-      <ul>
-        <li><a href="#pesan">Pesan undangan</a></li>
-        <li><a href="#katalog" data-tag="Favorit">Desain favorit</a></li>
-      </ul>
-    </div>
-    <div class="ft-cta">
-      <h2 class="ft-h">Hubungi kami</h2>
-      <p>Ceritakan kebutuhan Anda, kami balas lewat WhatsApp.</p>
-      <a class="btn go" id="cfa" href="#" target="_blank" rel="noopener">CHAT DI SINI<span class="ar"><svg class="i"><use href="#i-arrow"/></svg></span></a>
-    </div>
-  </div>
-  <div class="ft-bar">
-    <p>&copy; 2026, Salam Hangat dari Admin InviTea</p>
-    <button type="button" class="ft-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">Kembali ke atas<svg class="i"><use href="#i-arrow"/></svg></button>
-  </div>
-</div></footer>
+<footer><div class="wrap fg">
+  <div><a class="logo" href="#beranda"><svg class="i"><use href="#i-heart"/></svg>Undangan Bahagia</a><p id="foot-about"></p></div>
+  <div><h4>Jelajahi</h4><a href="#katalog" data-tag="Semua">Katalog desain</a><a href="#cara">Cara kerja</a><a href="#masa-aktif">Masa aktif</a></div>
+  <div><h4>Bantuan</h4><a href="#pesan">Pesan undangan</a><a href="#katalog" data-tag="Favorit">Desain favorit</a></div>
+  <div class="nl"><h4>Hubungi kami</h4><p>Ceritakan kebutuhan Anda, kami balas lewat WhatsApp.</p><a class="btn go" id="cfa" href="#" target="_blank" rel="noopener">HUBUNGI KAMI<span class="ar"><svg class="i"><use href="#i-arrow"/></svg></span></a></div>
+</div><div class="wrap"><p class="copy">&copy; 2026 Undangan Bahagia</p></div></footer>
 <a class="wab" id="wab" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#i-chat"/></svg><span>Butuh bantuan?</span></a>
+
 <!-- Keranjang -->
 <dialog id="cart" class="drawer" aria-labelledby="cart-t"><div class="cart">
   <div class="chd"><div><h2 id="cart-t">Keranjang</h2><small id="cart-sub">Belum ada desain</small></div><button class="x" data-close aria-label="Tutup keranjang"><svg class="i"><use href="#i-x"/></svg></button></div>
   <ul class="cl" id="cl"></ul>
   <div class="cft" id="cft" hidden>
+    <p class="copt"><span id="copt"></span> <button type="button" class="lnkb" data-close data-goto="#paket">Ubah paket</button></p>
     <div class="ctot"><span>Total</span><b id="ctot">Rp 0</b></div>
     <form id="cform" hidden>
       <label>Nama<input name="nama" required autocomplete="name"></label>
@@ -624,14 +590,15 @@ dialog.drawer[open]{display:flex}dialog.drawer.on{transform:none}
     </div>
   </div>
 </div></dialog>
+
 <!-- Pop-up selamat datang -->
 <dialog id="welcome" aria-labelledby="wl-t"><div class="wl" style="position:relative">
   <button class="x" data-close aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button>
   <div class="logo-i"><svg class="i" style="width:1.7em;height:1.7em"><use href="#i-heart"/></svg></div>
-  <h2 id="wl-t">Selamat datang di InviTea</h2>
+  <h2 id="wl-t">Selamat datang di Undangan Bahagia</h2>
   <p id="wl-about"></p>
   <ul>
-    <li><svg class="i"><use href="#i-grid"/></svg>Banyak pilihan desain, bisa dicoba langsung lhoo</li>
+    <li><svg class="i"><use href="#i-grid"/></svg>Banyak pilihan desain, bisa dicoba langsung</li>
     <li><svg class="i"><use href="#i-clock"/></svg>Masa aktif 2 minggu atau 1 bulan</li>
     <li><svg class="i"><use href="#i-chat"/></svg>Pesan lewat WhatsApp atau formulir</li>
   </ul>
@@ -641,13 +608,14 @@ dialog.drawer[open]{display:flex}dialog.drawer.on{transform:none}
 <!-- Pop-up pratinjau desain -->
 <dialog id="preview" aria-labelledby="pv-name"><div class="pv">
   <button class="x" data-close aria-label="Tutup pratinjau"><svg class="i"><use href="#i-x"/></svg></button>
-  <div><div id="pv-thumb"></div><button class="btn ghost" id="pv-live" type="button" style="margin-top:1rem;width:100%">Pratinjau langsung di sini</button><p class="note" id="pv-note" hidden>Tidak tampil? <a id="pv-open" href="#" target="_blank" rel="noopener">Buka di tab baru</a></p></div>
+  <div><div id="pv-thumb"></div><button class="btn ghost" id="pv-live" type="button" style="margin-top:1rem;width:100%">Pratinjau langsung di sini</button><button class="btn ghost" id="pv-ill" type="button" hidden style="margin-top:.6rem;width:100%"></button><p class="note" id="pv-note" hidden>Tidak tampil? <a id="pv-open" href="#" target="_blank" rel="noopener">Buka di tab baru</a></p></div>
   <div>
     <div id="pv-tags"></div>
     <h2 id="pv-name"></h2>
     <p id="pv-desc" style="color:var(--mute)"></p>
     <div class="durs" id="pv-dur" role="group" aria-label="Masa aktif" style="margin-top:1rem">Masa aktif</div>
     <div class="pr"><strong id="pv-price"></strong><s id="pv-old"></s><em id="pv-off"></em></div>
+    <p class="note" id="pv-opt" style="text-align:left;margin:-.5rem 0 .6rem"></p>
     <ul id="pv-feat"></ul>
     <div class="acts">
       <a class="btn ghost" id="pv-demo" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#i-play"/></svg>Coba langsung</a>
@@ -659,7 +627,122 @@ dialog.drawer[open]{display:flex}dialog.drawer.on{transform:none}
 </div></dialog>
 
 <div class="curtain" id="curtain" aria-hidden="true"><div><svg class="i"><use href="#i-heart"/></svg><p id="cur-t"></p><small id="cur-n"></small></div></div>
-<script src="data.js"></script>
+<script>
+/* Penanda kesalahan data.js: muncul bila ada salah ketik saat menambah tema */
+(function(){
+  function tampil(m){
+    if(document.getElementById("dj-err"))return;
+    var d=document.createElement("div");d.id="dj-err";
+    d.style.cssText="position:fixed;left:0;right:0;top:0;z-index:99999;padding:14px 18px;background:#7a1f1f;color:#fff;font:600 14px/1.5 system-ui,sans-serif";
+    d.textContent="Katalog gagal dimuat. "+m+" Periksa baris yang baru Anda tambahkan di data.js (koma antar tema, tanda kutip, kurung) atau kembalikan lewat History di GitHub.";
+    document.body.appendChild(d);
+  }
+  addEventListener("error",function(e){if((e.filename||"").indexOf("data.js")>-1)tampil("data.js baris "+e.lineno+": "+e.message+".")});
+  addEventListener("load",function(){if(typeof THEMES==="undefined"||typeof CONFIG==="undefined")tampil("data.js tidak termuat atau isinya rusak.")});
+})();
+</script>
+<script>
+/* =====================================================================
+   DATA TOKO — file ini satu-satunya yang perlu diedit untuk mengubah
+   isi katalog. Edit langsung di GitHub (ikon pensil), lalu "Commit".
+   ===================================================================== */
+
+/* 1. PENGATURAN TOKO */
+const CONFIG = {
+  wa: "6281234567890",   // nomor WhatsApp admin: 62 + nomor tanpa 0 di depan
+  brand: "Undangan Bahagia",
+  formEndpoint: "",      // opsional: URL Formspree / Google Apps Script. Kosong = pesanan dikirim lewat WhatsApp
+  tentang: "Undangan Bahagia adalah studio desain undangan pernikahan digital. Kami merancang tema yang elegan, memasukkan data pernikahan Anda, lalu mengirim satu tautan yang siap dibagikan ke semua tamu. Tanpa aplikasi, tanpa ribet."
+};
+
+/* 2. MASA AKTIF (lama undangan tayang di internet)
+   harga tema = harga untuk paket pertama. "tambah" = biaya tambahan paket lain. */
+const DURASI = [
+  { id: "2w", label: "2 minggu", hari: 14, tambah: 0,     ket: "Pas untuk undangan yang disebar mendekati hari acara." },
+  { id: "1m", label: "1 bulan",  hari: 30, tambah: 30000, ket: "Lebih longgar: sebar lebih awal dan terima ucapan setelah acara." }
+];
+
+/* 2b. BUNDLING, ADD-ON, MUSIK, ILUSTRASI  (nama, harga, dan isinya boleh diubah) */
+const PAKET = [
+  { id: "hemat",   nama: "Hemat",   tambah: 0,     ket: "Cukup untuk undangan yang sederhana.",      fitur: ["Semua fitur bawaan desain", "Revisi 1 kali"], termasuk: [] },
+  { id: "populer", nama: "Populer", tambah: 49000, ket: "Pas untuk kebanyakan pasangan.",             fitur: ["Semua fitur Hemat", "QR Check-in tamu", "Revisi 3 kali"], termasuk: ["qr"], unggulan: true },
+  { id: "lengkap", nama: "Lengkap", tambah: 79000, ket: "Untuk acara besar dengan daftar tamu beragam.", fitur: ["Semua fitur Populer", "Acara per tamu", "Revisi selama masa aktif"], termasuk: ["qr", "tamu"] }
+];
+/* "termasuk" pada PAKET berisi id add-on. Id "lagu" dipakai oleh pilihan musik "Lagu sendiri". */
+const ADDONS = [
+  { id: "qr",   nama: "QR Check-in",     harga: 49000, ket: "Tiap tamu punya tiket QR untuk dipindai di pintu masuk." },
+  { id: "tamu", nama: "Acara per tamu",  harga: 35000, ket: "Akad dan resepsi tampil sesuai undangan tamu. Belum untuk desain Jogja Klasik." },
+  { id: "pin",  nama: "PIN pembuka",     harga: 15000, ket: "Undangan baru terbuka setelah tamu memasukkan PIN." },
+  { id: "lagu", nama: "Lagu sendiri",    harga: 20000, ket: "Pakai lagu pilihanmu sebagai musik latar." }
+];
+/* file: isi alamat MP3 (mis. "assets/musik/senja.mp3"). Kosong = pratinjau memakai nada contoh bawaan ("synth"). */
+const MUSIK = [
+  { id: "lembut",  nama: "Lembut Pagi",    mood: "Tenang dan lapang", file: "", synth: "lembut" },
+  { id: "senja",   nama: "Senja Romantis", mood: "Hangat dan pelan",  file: "", synth: "romantis" },
+  { id: "bahagia", nama: "Hari Bahagia",   mood: "Riang dan ringan",  file: "", synth: "ceria" }
+];
+/* Ilustrasi per tema: kunci = id tema */
+const ILUSTRASI = {
+  "cinema-lantern": [
+    { nama: "Pasangan di bioskop", img: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjYwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IklsdXN0cmFzaSBwYXNhbmdhbiBkaSBiaW9za29wIj48cmVjdCB4PSIyMCIgeT0iMTA0IiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjE1NiIgcng9IjI2IiBmaWxsPSIjOWIyMjI5Ii8+PHJlY3QgeD0iMTYwIiB5PSIxMDQiIHdpZHRoPSIxMjAiIGhlaWdodD0iMTU2IiByeD0iMjYiIGZpbGw9IiNhODI2MmUiLz4KPGcgc3Ryb2tlPSIjMmExODEyIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTYwIDI1MGMtOC01OCA0LTExMCA0OC0xMTIgMjIgMCAzOCAyMCA0MCAxMTJ6IiBmaWxsPSIjZjRlZmU1Ii8+PHBhdGggZD0iTTE1OCAyNTBjLTQtNTQgNi0xMDQgNDQtMTA4czU2IDMwIDYwIDEwOHoiIGZpbGw9IiM2YjQ2MzAiLz48cGF0aCBkPSJNMTg2IDE0NmwxOCA0MCAxOC00MHoiIGZpbGw9IiNmZmYiLz4KPGNpcmNsZSBjeD0iMTAyIiBjeT0iOTIiIHI9IjI1IiBmaWxsPSIjZjBjOWE4IiB0cmFuc2Zvcm09InJvdGF0ZSg4IDEwMiA5MikiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSI4NiIgcj0iMjciIGZpbGw9IiNmMGM5YTgiLz48L2c+CjxwYXRoIGQ9Ik03NiA5MGMtNC0zMCAzNC0zOCA1Mi0xNC0xNC02LTMwLTYtMzggOHoiIGZpbGw9IiMyYTFhMTQiLz48Y2lyY2xlIGN4PSIxMDQiIGN5PSI2MiIgcj0iMTAiIGZpbGw9IiMyYTFhMTQiLz48cGF0aCBkPSJNMTc0IDgwYzItMzIgNTItMzQgNTQgMC0xNi0xMi0zOC0xMi01NCAweiIgZmlsbD0iIzJhMWExNCIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiMyMjIiIHN0cm9rZS13aWR0aD0iMi40Ij48Y2lyY2xlIGN4PSIxOTAiIGN5PSI4OCIgcj0iOC41Ii8+PGNpcmNsZSBjeD0iMjEyIiBjeT0iODgiIHI9IjguNSIvPjxwYXRoIGQ9Ik0xOTguNTAwIDg4aDUiLz48L2c+CjxnIGZpbGw9IiMyYTFhMTQiPjxjaXJjbGUgY3g9Ijk0IiBjeT0iOTYiIHI9IjIuMyIvPjxjaXJjbGUgY3g9IjExMCIgY3k9Ijk0IiByPSIyLjMiLz48Y2lyY2xlIGN4PSIxOTAiIGN5PSI4OCIgcj0iMiIvPjxjaXJjbGUgY3g9IjIxMiIgY3k9Ijg4IiByPSIyIi8+PC9nPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiMyYTFhMTQiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik05NiAxMDZxOCA2IDE1IDAiLz48cGF0aCBkPSJNMTkzIDEwMnE4IDcgMTYgMCIvPjwvZz4KPGcgc3Ryb2tlPSIjMmExODEyIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTk2IDE2OGg0NmwtNiA2MmgtMzR6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTEwNCAxNjhsNCA2Mk0xMTYgMTY4djYyTTEyOCAxNjhsLTQgNjIiIHN0cm9rZT0iI2QzMjYyZiIgc3Ryb2tlLXdpZHRoPSI3Ii8+PC9nPgo8ZyBmaWxsPSIjZmZlOWEzIiBzdHJva2U9IiNlMGMwNzAiIHN0cm9rZS13aWR0aD0iMS41Ij48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxNjIiIHI9IjkiLz48Y2lyY2xlIGN4PSIxMTQiIGN5PSIxNTYiIHI9IjEwIi8+PGNpcmNsZSBjeD0iMTI4IiBjeT0iMTYyIiByPSI5Ii8+PGNpcmNsZSBjeD0iMTA4IiBjeT0iMTUwIiByPSI4Ii8+PGNpcmNsZSBjeD0iMTIyIiBjeT0iMTUwIiByPSI4Ii8+PC9nPjwvc3ZnPg==", bg: "#2a0e10" },
+    { nama: "Pasangan dan lentera", img: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjEwIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PGRlZnM+PHJhZGlhbEdyYWRpZW50IGlkPSJkZyIgY3g9Ii41IiBjeT0iLjIiIHI9Ii44Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmIzNDciIHN0b3Atb3BhY2l0eT0iLjMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmIzNDciIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxlbGxpcHNlIGN4PSIxMDAiIGN5PSI5MCIgcng9IjEwMCIgcnk9IjEwMCIgZmlsbD0idXJsKCNkZykiLz4KPHBhdGggZD0iTTMwIDIxMGMtMi02MCA2LTEwMCAzMC0xMDYgMjQgNCAzMiA0NiAzMCAxMDZ6IiBmaWxsPSIjMWExMjMwIi8+PHBhdGggZD0iTTEwNCAyMTBjLTQtNDAgNC04MCAyMi0xMDBoMThjMjIgMjAgMjYgNjQgMjAgMTAweiIgZmlsbD0iI2YzZTlkYyIvPjxnIGZpbGw9IiNlMmM4YjYiPjxjaXJjbGUgY3g9IjY0IiBjeT0iOTAiIHI9IjE2Ii8+PGNpcmNsZSBjeD0iMTM0IiBjeT0iODYiIHI9IjE2Ii8+PC9nPgo8cGF0aCBkPSJNNDggODhjMC0yMCAzMi0yNCAzNCAwLTEwLTgtMjQtOC0zNCAweiIgZmlsbD0iIzE2MTAxZiIvPjxwYXRoIGQ9Ik0xMTggODRjMC0yMiAzNC0yNCAzNC0yLTQgMC02LTItOC04LTggNC0xOCA2LTI2IDEweiIgZmlsbD0iIzJhMWExNCIvPjxjaXJjbGUgY3g9IjE0MCIgY3k9IjY2IiByPSI5IiBmaWxsPSIjMmExYTE0Ii8+CjxnIGZpbGw9IiNkOTZhN2EiIG9wYWNpdHk9Ii44Ij48Y2lyY2xlIGN4PSIxMjAiIGN5PSIxNTAiIHI9IjQiLz48Y2lyY2xlIGN4PSIxNDAiIGN5PSIxNzAiIHI9IjQiLz48Y2lyY2xlIGN4PSIxMjgiIGN5PSIxOTIiIHI9IjQiLz48Y2lyY2xlIGN4PSIxNTIiIGN5PSIxNTAiIHI9IjQiLz48L2c+PC9zdmc+", bg: "#3e1c8a" },
+    { nama: "Candi di malam hari",  img: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMjAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1heCBtZWV0IiBhcmlhLWhpZGRlbj0idHJ1ZSI+PGRlZnM+PHJhZGlhbEdyYWRpZW50IGlkPSJ0ZyIgY3g9Ii41IiBjeT0iLjYiIHI9Ii42Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmIzNDciIHN0b3Atb3BhY2l0eT0iLjciLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmIzNDciIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPgo8ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMTIwIiByeD0iMTkwIiByeT0iOTAiIGZpbGw9InVybCgjdGcpIi8+PGcgZmlsbD0iIzJhMTQ1MCI+PHJlY3QgeD0iNTAiIHk9IjE2MCIgd2lkdGg9IjMwMCIgaGVpZ2h0PSI0MCIvPjxyZWN0IHg9IjgyIiB5PSIxMzAiIHdpZHRoPSIyMzYiIGhlaWdodD0iMzIiLz48cmVjdCB4PSIxMTQiIHk9IjEwNCIgd2lkdGg9IjE3MiIgaGVpZ2h0PSIyOCIvPjxyZWN0IHg9IjE0NiIgeT0iODIiIHdpZHRoPSIxMDgiIGhlaWdodD0iMjQiLz48cGF0aCBkPSJNMTc4IDgyYTIyIDIyIDAgMCAxIDQ0IDB6Ii8+PHBhdGggZD0iTTIwMCAzOGw4IDI2aC0xNnoiLz48cmVjdCB4PSIxOTgiIHk9IjMwIiB3aWR0aD0iNCIgaGVpZ2h0PSIxMiIvPjwvZz4KPGcgZmlsbD0iIzJhMTQ1MCI+PGVsbGlwc2UgY3g9Ijk2IiBjeT0iMTI2IiByeD0iMTEiIHJ5PSIxMiIvPjxlbGxpcHNlIGN4PSIxMjYiIGN5PSIxMjYiIHJ4PSIxMSIgcnk9IjEyIi8+PGVsbGlwc2UgY3g9IjE2MCIgY3k9IjEwMCIgcng9IjExIiByeT0iMTIiLz48ZWxsaXBzZSBjeD0iMjQwIiBjeT0iMTAwIiByeD0iMTEiIHJ5PSIxMiIvPjxlbGxpcHNlIGN4PSIyNzQiIGN5PSIxMjYiIHJ4PSIxMSIgcnk9IjEyIi8+PGVsbGlwc2UgY3g9IjMwNCIgY3k9IjEyNiIgcng9IjExIiByeT0iMTIiLz48L2c+CjxnIGZpbGw9IiNmZmIzNDciPjxyZWN0IHg9IjE5NCIgeT0iMTMxIiB3aWR0aD0iMyIgaGVpZ2h0PSI1IiBvcGFjaXR5PSIwLjU4Ii8+PHJlY3QgeD0iMjgzIiB5PSIxMTMiIHdpZHRoPSIzIiBoZWlnaHQ9IjUiIG9wYWNpdHk9IjAuNTIiLz48cmVjdCB4PSIyMjEiIHk9IjE2OSIgd2lkdGg9IjMiIGhlaWdodD0iNSIgb3BhY2l0eT0iMC40MSIvPjxyZWN0IHg9IjE2OCIgeT0iMTgzIiB3aWR0aD0iMyIgaGVpZ2h0PSI1IiBvcGFjaXR5PSIwLjcxIi8+PHJlY3QgeD0iODciIHk9IjE2MSIgd2lkdGg9IjMiIGhlaWdodD0iNSIgb3BhY2l0eT0iMC45OCIvPjxyZWN0IHg9IjE1MCIgeT0iMTg0IiB3aWR0aD0iMyIgaGVpZ2h0PSI1IiBvcGFjaXR5PSIwLjQxIi8+PHJlY3QgeD0iMjYxIiB5PSIxNzciIHdpZHRoPSIzIiBoZWlnaHQ9IjUiIG9wYWNpdHk9IjAuOTciLz48cmVjdCB4PSIxNDAiIHk9IjEyNSIgd2lkdGg9IjMiIGhlaWdodD0iNSIgb3BhY2l0eT0iMC44OCIvPjxyZWN0IHg9IjMyNSIgeT0iMTcxIiB3aWR0aD0iMyIgaGVpZ2h0PSI1IiBvcGFjaXR5PSIxLjAwIi8+PHJlY3QgeD0iMjg0IiB5PSIxNDciIHdpZHRoPSIzIiBoZWlnaHQ9IjUiIG9wYWNpdHk9IjAuNTUiLz48cmVjdCB4PSIyMzIiIHk9IjExNCIgd2lkdGg9IjMiIGhlaWdodD0iNSIgb3BhY2l0eT0iMC45NyIvPjxyZWN0IHg9IjI5MyIgeT0iMTQwIiB3aWR0aD0iMyIgaGVpZ2h0PSI1IiBvcGFjaXR5PSIwLjkyIi8+PHJlY3QgeD0iNjAiIHk9IjE2NSIgd2lkdGg9IjMiIGhlaWdodD0iNSIgb3BhY2l0eT0iMC45NyIvPjxyZWN0IHg9IjIxNCIgeT0iMTY2IiB3aWR0aD0iMyIgaGVpZ2h0PSI1IiBvcGFjaXR5PSIwLjcxIi8+PHJlY3QgeD0iMjk5IiB5PSIxNDciIHdpZHRoPSIzIiBoZWlnaHQ9IjUiIG9wYWNpdHk9IjAuOTYiLz48cmVjdCB4PSIzMzkiIHk9IjE0NiIgd2lkdGg9IjMiIGhlaWdodD0iNSIgb3BhY2l0eT0iMC44OSIvPjxyZWN0IHg9IjIwMiIgeT0iMTMwIiB3aWR0aD0iMyIgaGVpZ2h0PSI1IiBvcGFjaXR5PSIwLjQzIi8+PHJlY3QgeD0iNzUiIHk9IjE3OCIgd2lkdGg9IjMiIGhlaWdodD0iNSIgb3BhY2l0eT0iMC40NyIvPjxyZWN0IHg9IjE1OCIgeT0iMTU2IiB3aWR0aD0iMyIgaGVpZ2h0PSI1IiBvcGFjaXR5PSIwLjYzIi8+PHJlY3QgeD0iMTkyIiB5PSIxMjAiIHdpZHRoPSIzIiBoZWlnaHQ9IjUiIG9wYWNpdHk9IjAuNjMiLz48cmVjdCB4PSIxMDkiIHk9IjE1OCIgd2lkdGg9IjMiIGhlaWdodD0iNSIgb3BhY2l0eT0iMC43MyIvPjxyZWN0IHg9IjMxOSIgeT0iMTIwIiB3aWR0aD0iMyIgaGVpZ2h0PSI1IiBvcGFjaXR5PSIwLjk5Ii8+PHJlY3QgeD0iMzM4IiB5PSIxNzQiIHdpZHRoPSIzIiBoZWlnaHQ9IjUiIG9wYWNpdHk9IjAuNzQiLz48cmVjdCB4PSIxNjMiIHk9IjE4MSIgd2lkdGg9IjMiIGhlaWdodD0iNSIgb3BhY2l0eT0iMC43OSIvPjxyZWN0IHg9IjIwMSIgeT0iMTM2IiB3aWR0aD0iMyIgaGVpZ2h0PSI1IiBvcGFjaXR5PSIwLjcyIi8+PHJlY3QgeD0iMTMyIiB5PSIxODkiIHdpZHRoPSIzIiBoZWlnaHQ9IjUiIG9wYWNpdHk9IjAuNzQiLz48L2c+PC9zdmc+",   bg: "#5a2a8f" },
+    { nama: "Siluet kota",          img: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMTQwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1heCBzbGljZSIgYXJpYS1oaWRkZW49InRydWUiPjxyZWN0IHg9Ii0xMCIgeT0iNzYuODgxMjkzOTQ2MzU2MTgiIHdpZHRoPSIyNi4wMjE3NDQyMzcyOTE1MDciIGhlaWdodD0iNjMuMTE4NzA2MDUzNjQzODEiIGZpbGw9IiMyYzFmODYiIG9wYWNpdHk9Ii43NSIvPjxyZWN0IHg9IjguMjE1MjIwOTY2MTA0MDUyIiB5PSI3MC45MzkxNTU2Njg0NTc1NyIgd2lkdGg9IjE4Ljg0MzIzMzY3NjA4ODYxNiIgaGVpZ2h0PSI2OS4wNjA4NDQzMzE1NDI0MyIgZmlsbD0iIzJjMWY4NiIgb3BhY2l0eT0iLjc1Ii8+PHJlY3QgeD0iMjEuNDA1NDg0NTM5MzY2MDgyIiB5PSIxMDEuMjk3MzE1NDY2ODIxOCIgd2lkdGg9IjMyLjYxODMxNzQ0MjMwMjc0IiBoZWlnaHQ9IjM4LjcwMjY4NDUzMzE3ODE5IiBmaWxsPSIjMmMxZjg2IiBvcGFjaXR5PSIuNzUiLz48cmVjdCB4PSI0NC4yMzgzMDY3NDg5NzgiIHk9IjY5LjUyMjA0MDk2MTA4NzciIHdpZHRoPSIzNy40NzU1MDk1OTIwODc3MSIgaGVpZ2h0PSI3MC40Nzc5NTkwMzg5MTIzIiBmaWxsPSIjMmMxZjg2IiBvcGFjaXR5PSIuNzUiLz48cmVjdCB4PSI3MC40NzExNjM0NjM0Mzk0IiB5PSI1MS40NzE0NDc0ODg5NzgyNCIgd2lkdGg9IjMxLjQyNjg2NDU5OTU0MjE2NCIgaGVpZ2h0PSI4OC41Mjg1NTI1MTEwMjE3NiIgZmlsbD0iIzJjMWY4NiIgb3BhY2l0eT0iLjc1Ii8+PHJlY3QgeD0iOTIuNDY5OTY4NjgzMTE4OSIgeT0iNjUuODM5NTU1MzE3NDYxMjgiIHdpZHRoPSIzOS4wNDQ5NTc5NDY1NDEyMyIgaGVpZ2h0PSI3NC4xNjA0NDQ2ODI1Mzg3MiIgZmlsbD0iIzJjMWY4NiIgb3BhY2l0eT0iLjc1Ii8+PHJlY3QgeD0iMTE5LjgwMTQzOTI0NTY5Nzc2IiB5PSI2Mi4zNDkxNTAxMjEzNzQ1OSIgd2lkdGg9IjE4LjE0Mzc2MzczMzE2MzM2OCIgaGVpZ2h0PSI3Ny42NTA4NDk4Nzg2MjU0MSIgZmlsbD0iIzJjMWY4NiIgb3BhY2l0eT0iLjc1Ii8+PHJlY3QgeD0iMTMyLjUwMjA3Mzg1ODkxMjEzIiB5PSIxMDUuNDczNjY3OTAyNjI2ODciIHdpZHRoPSIzOC4zMjI0OTEzNjAwNDcxMyIgaGVpZ2h0PSIzNC41MjYzMzIwOTczNzMxMyIgZmlsbD0iIzJjMWY4NiIgb3BhY2l0eT0iLjc1Ii8+PHJlY3QgeD0iMTU5LjMyNzgxNzgxMDk0NTEiIHk9IjEwMy43Mzc4MzM5NTMzNDA0NyIgd2lkdGg9IjQxLjIyOTY2MTU5MDA2MDk5IiBoZWlnaHQ9IjM2LjI2MjE2NjA0NjY1OTU0IiBmaWxsPSIjMmMxZjg2IiBvcGFjaXR5PSIuNzUiLz48cmVjdCB4PSIxODguMTg4NTgwOTIzOTg3OCIgeT0iNTYuNjkwNTAwOTY4NDU3NDMiIHdpZHRoPSIxOS44MzgyMTQ4OTY1NDM5OCIgaGVpZ2h0PSI4My4zMDk0OTkwMzE1NDI1NyIgZmlsbD0iIzJjMWY4NiIgb3BhY2l0eT0iLjc1Ii8+PHJlY3QgeD0iMjAyLjA3NTMzMTM1MTU2ODU2IiB5PSI5Ni45OTk3NTQ1MDg0OTE0OSIgd2lkdGg9IjQwLjYxNjc3MDc5Njc2NSIgaGVpZ2h0PSI0My4wMDAyNDU0OTE1MDg1MSIgZmlsbD0iIzJjMWY4NiIgb3BhY2l0eT0iLjc1Ii8+PHJlY3QgeD0iMjMwLjUwNzA3MDkwOTMwNDA4IiB5PSI4Ny43MjUwMDY1OTIzMzE5MiIgd2lkdGg9IjMyLjM5MjEyMjAzMjMwMzQyIiBoZWlnaHQ9IjUyLjI3NDk5MzQwNzY2ODA4IiBmaWxsPSIjMmMxZjg2IiBvcGFjaXR5PSIuNzUiLz48cmVjdCB4PSIyNTMuMTgxNTU2MzMxOTE2NDUiIHk9IjEwMC42OTU2MDE0MDg2OTM3NiIgd2lkdGg9IjMyLjcxMzI5NDU4Mjc3MzYiIGhlaWdodD0iMzkuMzA0Mzk4NTkxMzA2MjQ2IiBmaWxsPSIjMmMxZjg2IiBvcGFjaXR5PSIuNzUiLz48cmVjdCB4PSIyNzYuMDgwODYyNTM5ODU3OTUiIHk9IjYxLjEyNTUxODg4MDM3NzMiIHdpZHRoPSIyNC44NzkzMjQ1NzI1NzAzMDgiIGhlaWdodD0iNzguODc0NDgxMTE5NjIyNyIgZmlsbD0iIzJjMWY4NiIgb3BhY2l0eT0iLjc1Ii8+PHJlY3QgeD0iMjkzLjQ5NjM4OTc0MDY1NzE1IiB5PSIxMDUuOTg4Nzc4OTA3ODAwNDUiIHdpZHRoPSIzMS41ODg2MTYxNjYwNzIyNTMiIGhlaWdodD0iMzQuMDExMjIxMDkyMTk5NTQiIGZpbGw9IiMyYzFmODYiIG9wYWNpdHk9Ii43NSIvPjxyZWN0IHg9IjMxNS42MDg0MjEwNTY5MDc3MyIgeT0iOTMuMTg2ODgxODUxMDI2MjciIHdpZHRoPSIzMy4wNzY2ODUwNzg5NDM0NyIgaGVpZ2h0PSI0Ni44MTMxMTgxNDg5NzM3MyIgZmlsbD0iIzJjMWY4NiIgb3BhY2l0eT0iLjc1Ii8+PHJlY3QgeD0iMzM4Ljc2MjEwMDYxMjE2ODIiIHk9IjU0LjQwMjIyNTg2NzEwMTA5NSIgd2lkdGg9IjMzLjc2OTE0MDU3NDA0MjI4IiBoZWlnaHQ9Ijg1LjU5Nzc3NDEzMjg5ODkiIGZpbGw9IiMyYzFmODYiIG9wYWNpdHk9Ii43NSIvPjxyZWN0IHg9IjM2Mi40MDA0OTkwMTM5OTc4IiB5PSI5Ny45NjM2MjMxMzgxMjc2NyIgd2lkdGg9IjQwLjE2ODU5NzQyODIwNjYzIiBoZWlnaHQ9IjQyLjAzNjM3Njg2MTg3MjMzIiBmaWxsPSIjMmMxZjg2IiBvcGFjaXR5PSIuNzUiLz48cmVjdCB4PSIzOTAuNTE4NTE3MjEzNzQyNCIgeT0iOTguODg0Nzc1ODI4OTgyMTMiIHdpZHRoPSIzMi41MTM0MjgxNjExNTk4MiIgaGVpZ2h0PSI0MS4xMTUyMjQxNzEwMTc4NjQiIGZpbGw9IiMyYzFmODYiIG9wYWNpdHk9Ii43NSIvPjxyZWN0IHg9IjAiIHk9Ijc2LjkwMTM2NDI5NzA5NDQ2IiB3aWR0aD0iMjguNTQ4MTQ0OTk1NDkwMTU1IiBoZWlnaHQ9IjYzLjA5ODYzNTcwMjkwNTU0IiBmaWxsPSIjMTUwYzQ4Ii8+PHJlY3QgeD0iMjkuMDI3MDE1NzE1Mzg0Mzk4IiB5PSI1OC41Nzg5NjMyOTMwMzIyNDUiIHdpZHRoPSIxNi40NzEyMzAyMDYyOTkyMTQiIGhlaWdodD0iODEuNDIxMDM2NzA2OTY3NzUiIGZpbGw9IiMxNTBjNDgiLz48cmVjdCB4PSI0OC4zNDIwNjA0NzY3MDA4MSIgeT0iODcuODg4MTMwODQyNjU1OTUiIHdpZHRoPSIzOS45NDI5NzAxMzA1NjYwMjUiIGhlaWdodD0iNTIuMTExODY5MTU3MzQ0MDQ2IiBmaWxsPSIjMTUwYzQ4Ii8+PHJlY3QgeD0iOTEuMDc3NjY5NDAwMjkyMyIgeT0iNDUuMzk0MTM4MDY3Njc4NjEiIHdpZHRoPSIzOS4yMjEyNjM0NjMyNDYyOTUiIGhlaWdodD0iOTQuNjA1ODYxOTMyMzIxMzkiIGZpbGw9IiMxNTBjNDgiLz48cmVjdCB4PSIxMzEuMDQyMTIwNTg1NzAzMzQiIHk9IjgwLjM3NDc1MzA1NjI2ODU2IiB3aWR0aD0iMzEuOTE0MzAxNzUwMjEwMjUzIiBoZWlnaHQ9IjU5LjYyNTI0Njk0MzczMTQ0IiBmaWxsPSIjMTUwYzQ4Ii8+PHJlY3QgeD0iMTY2LjExNTgwMTAwMTk1Mjg2IiB5PSIyNC4wNjg1ODAxNTUyOTI3OTMiIHdpZHRoPSIzNy45MDIwNjA3OTI3MzU4MSIgaGVpZ2h0PSIxMTUuOTMxNDE5ODQ0NzA3MjEiIGZpbGw9IiMxNTBjNDgiLz48cmVjdCB4PSIyMDcuMDUyMzk4MTU5NjU4NyIgeT0iMjUuODc0NDQ4NDEyMDM5NTI3IiB3aWR0aD0iMjMuNDQyNDU5MzM1MjkxMDQiIGhlaWdodD0iMTE0LjEyNTU1MTU4Nzk2MDQ3IiBmaWxsPSIjMTUwYzQ4Ii8+PHJlY3QgeD0iMjMxLjIyNjA2OTU1NjE4ODc4IiB5PSI3NS45MTgyMjg3MDM1MTI5MSIgd2lkdGg9IjIzLjYyNzIzNjA4OTQ5NTU4NiIgaGVpZ2h0PSI2NC4wODE3NzEyOTY0ODcwOSIgZmlsbD0iIzE1MGM0OCIvPjxyZWN0IHg9IjI1NC44NTM1ODEzNDY5Njg5IiB5PSIzNy4yNDc1MTgwOTk0OTQwNDQiIHdpZHRoPSIxOC4xMTkxMjQ2Nzk4ODE2NzIiIGhlaWdodD0iMTAyLjc1MjQ4MTkwMDUwNTk2IiBmaWxsPSIjMTUwYzQ4Ii8+PHJlY3QgeD0iMjc0LjA3Mzc4NzUxMDQyOTQiIHk9IjQ5LjUyNzY3MTA2MjE2NzU3IiB3aWR0aD0iMjYuMTk3MjE0MzA5MjE3OTczIiBoZWlnaHQ9IjkwLjQ3MjMyODkzNzgzMjQzIiBmaWxsPSIjMTUwYzQ4Ii8+PHJlY3QgeD0iMzAyLjE1NjE2MzkxMTQwNzkiIHk9IjI2LjMwMzI4MDE1NzE3ODMwNyIgd2lkdGg9IjM5LjQ3NTI5NTQyMjM1NDM4NSIgaGVpZ2h0PSIxMTMuNjk2NzE5ODQyODIxNyIgZmlsbD0iIzE1MGM0OCIvPjxyZWN0IHg9IjM0MS42NzUxNTQyOTE4NzM0IiB5PSI5Ni4xMTkwNjk2MTM1NzE3OCIgd2lkdGg9IjI5LjQ3NzU0NjMyOTM2Njc2MyIgaGVpZ2h0PSI0My44ODA5MzAzODY0MjgyMjYiIGZpbGw9IiMxNTBjNDgiLz48cmVjdCB4PSIzNzMuMjcxNzUyNDc5MTQ3MDQiIHk9IjcyLjg2MTQxMDM0ODE0NTk1IiB3aWR0aD0iMzIuODc5NzQyOTY2NDQzMTgiIGhlaWdodD0iNjcuMTM4NTg5NjUxODU0MDUiIGZpbGw9IiMxNTBjNDgiLz48cmVjdCBjbGFzcz0id24iIHg9IjExIiB5PSIxMDAuOTAxMzY0Mjk3MDk0NDYiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmQyN2EiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6Mi4wcyIvPjxyZWN0IGNsYXNzPSJ3biIgeD0iNCIgeT0iMTA5LjkwMTM2NDI5NzA5NDQ2IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZkMjdhIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjMuN3MiLz48cmVjdCBjbGFzcz0id24iIHg9IjQiIHk9IjEyNy45MDEzNjQyOTcwOTQ0NiIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZDI3YSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTozLjFzIi8+PHJlY3QgY2xhc3M9InduIiB4PSIxOCIgeT0iMTI3LjkwMTM2NDI5NzA5NDQ2IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZkMjdhIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjIuNHMiLz48cmVjdCBjbGFzcz0id24iIHg9IjMzLjAyNzAxNTcxNTM4NDM5NCIgeT0iNjQuNTc4OTYzMjkzMDMyMjUiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmQyN2EiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6Mi42cyIvPjxyZWN0IGNsYXNzPSJ3biIgeD0iNDAuMDI3MDE1NzE1Mzg0Mzk0IiB5PSI3My41Nzg5NjMyOTMwMzIyNSIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZDI3YSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTozLjRzIi8+PHJlY3QgY2xhc3M9InduIiB4PSIzMy4wMjcwMTU3MTUzODQzOTQiIHk9IjkxLjU3ODk2MzI5MzAzMjI1IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZkMjdhIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjEuMXMiLz48cmVjdCBjbGFzcz0id24iIHg9IjMzLjAyNzAxNTcxNTM4NDM5NCIgeT0iMTE4LjU3ODk2MzI5MzAzMjI1IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZkMjdhIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjEuOXMiLz48cmVjdCBjbGFzcz0id24iIHg9IjgwLjM0MjA2MDQ3NjcwMDgxIiB5PSI5My44ODgxMzA4NDI2NTU5NSIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZDI3YSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheToxLjlzIi8+PHJlY3QgY2xhc3M9InduIiB4PSI1OS4zNDIwNjA0NzY3MDA4MSIgeT0iMTAyLjg4ODEzMDg0MjY1NTk1IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZkMjdhIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjEuNXMiLz48cmVjdCBjbGFzcz0id24iIHg9IjY2LjM0MjA2MDQ3NjcwMDgxIiB5PSIxMDIuODg4MTMwODQyNjU1OTUiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmQyN2EiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6My42cyIvPjxyZWN0IGNsYXNzPSJ3biIgeD0iODAuMzQyMDYwNDc2NzAwODEiIHk9IjEwMi44ODgxMzA4NDI2NTU5NSIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZDI3YSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheToyLjdzIi8+PHJlY3QgY2xhc3M9InduIiB4PSI3My4zNDIwNjA0NzY3MDA4MSIgeT0iMTExLjg4ODEzMDg0MjY1NTk1IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZkMjdhIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjIuMXMiLz48cmVjdCBjbGFzcz0id24iIHg9IjgwLjM0MjA2MDQ3NjcwMDgxIiB5PSIxMTEuODg4MTMwODQyNjU1OTUiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmQyN2EiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6Mi4zcyIvPjxyZWN0IGNsYXNzPSJ3biIgeD0iNjYuMzQyMDYwNDc2NzAwODEiIHk9IjEyMC44ODgxMzA4NDI2NTU5NSIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZDI3YSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheToxLjVzIi8+PHJlY3QgY2xhc3M9InduIiB4PSI4MC4zNDIwNjA0NzY3MDA4MSIgeT0iMTIwLjg4ODEzMDg0MjY1NTk1IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZkMjdhIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjIuNXMiLz48cmVjdCBjbGFzcz0id24iIHg9IjY2LjM0MjA2MDQ3NjcwMDgxIiB5PSIxMjkuODg4MTMwODQyNjU1OTUiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmQyN2EiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6MS4xcyIvPjxyZWN0IGNsYXNzPSJ3biIgeD0iODAuMzQyMDYwNDc2NzAwODEiIHk9IjEyOS44ODgxMzA4NDI2NTU5NSIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZDI3YSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheToyLjJzIi8+PHJlY3QgY2xhc3M9InduIiB4PSIxMDIuMDc3NjY5NDAwMjkyMyIgeT0iNTEuMzk0MTM4MDY3Njc4NjEiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmQyN2EiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6MS40cyIvPjxyZWN0IGNsYXNzPSJ3biIgeD0iMTIzLjA3NzY2OTQwMDI5MjMiIHk9IjUxLjM5NDEzODA2NzY3ODYxIiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZkMjdhIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjIuMnMiLz48cmVjdCBjbGFzcz0id24iIHg9Ijk1LjA3NzY2OTQwMDI5MjMiIHk9IjYwLjM5NDEzODA2NzY3ODYxIiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZkMjdhIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjMuN3MiLz48cmVjdCBjbGFzcz0id24iIHg9Ijk1LjA3NzY2OTQwMDI5MjMiIHk9Ijc4LjM5NDEzODA2NzY3ODYxIiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZkMjdhIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjEuMHMiLz48cmVjdCBjbGFzcz0id24iIHg9IjEwMi4wNzc2Njk0MDAyOTIzIiB5PSI3OC4zOTQxMzgwNjc2Nzg2MSIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZDI3YSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTowLjlzIi8+PHJlY3QgY2xhc3M9InduIiB4PSIxMDkuMDc3NjY5NDAwMjkyMyIgeT0iNzguMzk0MTM4MDY3Njc4NjEiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmQyN2EiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6MC42cyIvPjxyZWN0IGNsYXNzPSJ3biIgeD0iMTIzLjA3NzY2OTQwMDI5MjMiIHk9Ijc4LjM5NDEzODA2NzY3ODYxIiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZkMjdhIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjEuMnMiLz48cmVjdCBjbGFzcz0id24iIHg9IjEyMy4wNzc2Njk0MDAyOTIzIiB5PSI4Ny4zOTQxMzgwNjc2Nzg2MSIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZDI3YSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTowLjlzIi8+PHJlY3QgY2xhc3M9InduIiB4PSIxMDIuMDc3NjY5NDAwMjkyMyIgeT0iMTA1LjM5NDEzODA2NzY3ODYxIiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZkMjdhIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjEuMHMiLz48cmVjdCBjbGFzcz0id24iIHg9IjEwMi4wNzc2Njk0MDAyOTIzIiB5PSIxMTQuMzk0MTM4MDY3Njc4NjEiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmQyN2EiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6MC41cyIvPjxyZWN0IGNsYXNzPSJ3biIgeD0iMTA5LjA3NzY2OTQwMDI5MjMiIHk9IjExNC4zOTQxMzgwNjc2Nzg2MSIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZDI3YSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheToyLjVzIi8+PHJlY3QgY2xhc3M9InduIiB4PSI5NS4wNzc2Njk0MDAyOTIzIiB5PSIxMjMuMzk0MTM4MDY3Njc4NjEiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmQyN2EiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6My45cyIvPjxyZWN0IGNsYXNzPSJ3biIgeD0iMTIzLjA3NzY2OTQwMDI5MjMiIHk9IjEyMy4zOTQxMzgwNjc2Nzg2MSIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZDI3YSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTozLjJzIi8+PHJlY3QgY2xhc3M9InduIiB4PSIxNTYuMDQyMTIwNTg1NzAzMzQiIHk9Ijg2LjM3NDc1MzA1NjI2ODU2IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZkMjdhIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjIuM3MiLz48cmVjdCBjbGFzcz0id24iIHg9IjEzNS4wNDIxMjA1ODU3MDMzNCIgeT0iOTUuMzc0NzUzMDU2MjY4NTYiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmQyN2EiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6MS43cyIvPjxyZWN0IGNsYXNzPSJ3biIgeD0iMTQyLjA0MjEyMDU4NTcwMzM0IiB5PSI5NS4zNzQ3NTMwNTYyNjg1NiIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZDI3YSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTowLjJzIi8+PHJlY3QgY2xhc3M9InduIiB4PSIxNDkuMDQyMTIwNTg1NzAzMzQiIHk9Ijk1LjM3NDc1MzA1NjI2ODU2IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZkMjdhIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjAuOHMiLz48cmVjdCBjbGFzcz0id24iIHg9IjE1Ni4wNDIxMjA1ODU3MDMzNCIgeT0iOTUuMzc0NzUzMDU2MjY4NTYiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmQyN2EiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6Mi4zcyIvPjxyZWN0IGNsYXNzPSJ3biIgeD0iMTU2LjA0MjEyMDU4NTcwMzM0IiB5PSIxMDQuMzc0NzUzMDU2MjY4NTYiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmQyN2EiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6Mi44cyIvPjxyZWN0IGNsYXNzPSJ3biIgeD0iMTQ5LjA0MjEyMDU4NTcwMzM0IiB5PSIxMTMuMzc0NzUzMDU2MjY4NTYiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmQyN2EiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6Mi44cyIvPjxyZWN0IGNsYXNzPSJ3biIgeD0iMTM1LjA0MjEyMDU4NTcwMzM0IiB5PSIxMjIuMzc0NzUzMDU2MjY4NTYiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmQyN2EiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6Mi40cyIvPjxyZWN0IGNsYXNzPSJ3biIgeD0iMTQyLjA0MjEyMDU4NTcwMzM0IiB5PSIxMjIuMzc0NzUzMDU2MjY4NTYiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmQyN2EiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6MS4ycyIvPjxyZWN0IGNsYXNzPSJ3biIgeD0iMTQ5LjA0MjEyMDU4NTcwMzM0IiB5PSIxMjIuMzc0NzUzMDU2MjY4NTYiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmQyN2EiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6My4wcyIvPjxyZWN0IGNsYXNzPSJ3biIgeD0iMTc3LjExNTgwMTAwMTk1Mjg2IiB5PSIzMC4wNjg1ODAxNTUyOTI3OTMiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmQyN2EiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6MS4xcyIvPjxyZWN0IGNsYXNzPSJ3biIgeD0iMTg0LjExNTgwMTAwMTk1Mjg2IiB5PSIzMC4wNjg1ODAxNTUyOTI3OTMiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmQyN2EiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6My4ycyIvPjxyZWN0IGNsYXNzPSJ3biIgeD0iMTk4LjExNTgwMTAwMTk1Mjg2IiB5PSIzMC4wNjg1ODAxNTUyOTI3OTMiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmQyN2EiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6My41cyIvPjxyZWN0IGNsYXNzPSJ3biIgeD0iMTk4LjExNTgwMTAwMTk1Mjg2IiB5PSIzOS4wNjg1ODAxNTUyOTI3OSIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZDI3YSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTowLjFzIi8+PHJlY3QgY2xhc3M9InduIiB4PSIxODQuMTE1ODAxMDAxOTUyODYiIHk9IjQ4LjA2ODU4MDE1NTI5Mjc5IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZkMjdhIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjIuMHMiLz48cmVjdCBjbGFzcz0id24iIHg9IjE5MS4xMTU4MDEwMDE5NTI4NiIgeT0iNDguMDY4NTgwMTU1MjkyNzkiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmQyN2EiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6Mi4xcyIvPjxyZWN0IGNsYXNzPSJ3biIgeD0iMTc3LjExNTgwMTAwMTk1Mjg2IiB5PSI1Ny4wNjg1ODAxNTUyOTI3OSIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZDI3YSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTowLjhzIi8+PHJlY3QgY2xhc3M9InduIiB4PSIxOTguMTE1ODAxMDAxOTUyODYiIHk9IjU3LjA2ODU4MDE1NTI5Mjc5IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZkMjdhIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjAuOHMiLz48cmVjdCBjbGFzcz0id24iIHg9IjE3Ny4xMTU4MDEwMDE5NTI4NiIgeT0iNzUuMDY4NTgwMTU1MjkyNzkiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmQyN2EiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6MC45cyIvPjxyZWN0IGNsYXNzPSJ3biIgeD0iMTc3LjExNTgwMTAwMTk1Mjg2IiB5PSI4NC4wNjg1ODAxNTUyOTI3OSIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZDI3YSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTozLjdzIi8+PHJlY3QgY2xhc3M9InduIiB4PSIxODQuMTE1ODAxMDAxOTUyODYiIHk9Ijg0LjA2ODU4MDE1NTI5Mjc5IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZkMjdhIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjEuMXMiLz48cmVjdCBjbGFzcz0id24iIHg9IjE4NC4xMTU4MDEwMDE5NTI4NiIgeT0iMTAyLjA2ODU4MDE1NTI5Mjc5IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZkMjdhIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjEuNXMiLz48cmVjdCBjbGFzcz0id24iIHg9IjE5MS4xMTU4MDEwMDE5NTI4NiIgeT0iMTAyLjA2ODU4MDE1NTI5Mjc5IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZkMjdhIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjIuM3MiLz48cmVjdCBjbGFzcz0id24iIHg9IjE4NC4xMTU4MDEwMDE5NTI4NiIgeT0iMTExLjA2ODU4MDE1NTI5Mjc5IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZkMjdhIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjAuN3MiLz48cmVjdCBjbGFzcz0id24iIHg9IjE5OC4xMTU4MDEwMDE5NTI4NiIgeT0iMTExLjA2ODU4MDE1NTI5Mjc5IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZkMjdhIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjEuNXMiLz48cmVjdCBjbGFzcz0id24iIHg9IjE4NC4xMTU4MDEwMDE5NTI4NiIgeT0iMTIwLjA2ODU4MDE1NTI5Mjc5IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZkMjdhIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjEuOXMiLz48cmVjdCBjbGFzcz0id24iIHg9IjE3Ny4xMTU4MDEwMDE5NTI4NiIgeT0iMTI5LjA2ODU4MDE1NTI5MjgiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmQyN2EiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6MC4xcyIvPjxyZWN0IGNsYXNzPSJ3biIgeD0iMTg0LjExNTgwMTAwMTk1Mjg2IiB5PSIxMjkuMDY4NTgwMTU1MjkyOCIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZDI3YSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheToyLjVzIi8+PHJlY3QgY2xhc3M9InduIiB4PSIyMTEuMDUyMzk4MTU5NjU4NyIgeT0iNDAuODc0NDQ4NDEyMDM5NTMiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmQyN2EiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6MC4xcyIvPjxyZWN0IGNsYXNzPSJ3biIgeD0iMjExLjA1MjM5ODE1OTY1ODciIHk9IjQ5Ljg3NDQ0ODQxMjAzOTUzIiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZkMjdhIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjIuMXMiLz48cmVjdCBjbGFzcz0id24iIHg9IjIxOC4wNTIzOTgxNTk2NTg3IiB5PSI2Ny44NzQ0NDg0MTIwMzk1MyIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZDI3YSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTowLjFzIi8+PHJlY3QgY2xhc3M9InduIiB4PSIyMjUuMDUyMzk4MTU5NjU4NyIgeT0iNjcuODc0NDQ4NDEyMDM5NTMiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmQyN2EiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6Mi4zcyIvPjxyZWN0IGNsYXNzPSJ3biIgeD0iMjE4LjA1MjM5ODE1OTY1ODciIHk9Ijc2Ljg3NDQ0ODQxMjAzOTUzIiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZkMjdhIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjMuN3MiLz48cmVjdCBjbGFzcz0id24iIHg9IjIxMS4wNTIzOTgxNTk2NTg3IiB5PSI5NC44NzQ0NDg0MTIwMzk1MyIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZDI3YSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheToyLjNzIi8+PHJlY3QgY2xhc3M9InduIiB4PSIyMjUuMDUyMzk4MTU5NjU4NyIgeT0iMTAzLjg3NDQ0ODQxMjAzOTUzIiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZkMjdhIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjIuMnMiLz48cmVjdCBjbGFzcz0id24iIHg9IjIyNS4wNTIzOTgxNTk2NTg3IiB5PSIxMTIuODc0NDQ4NDEyMDM5NTMiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmQyN2EiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6MC44cyIvPjxyZWN0IGNsYXNzPSJ3biIgeD0iMjI1LjA1MjM5ODE1OTY1ODciIHk9IjEzMC44NzQ0NDg0MTIwMzk1MyIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZDI3YSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTowLjdzIi8+PHJlY3QgY2xhc3M9InduIiB4PSIyMzUuMjI2MDY5NTU2MTg4NzgiIHk9IjgxLjkxODIyODcwMzUxMjkxIiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZkMjdhIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjIuNHMiLz48cmVjdCBjbGFzcz0id24iIHg9IjI0Mi4yMjYwNjk1NTYxODg3OCIgeT0iODEuOTE4MjI4NzAzNTEyOTEiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmQyN2EiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6MS40cyIvPjxyZWN0IGNsYXNzPSJ3biIgeD0iMjQyLjIyNjA2OTU1NjE4ODc4IiB5PSIxMDguOTE4MjI4NzAzNTEyOTEiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmQyN2EiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6Mi4xcyIvPjxyZWN0IGNsYXNzPSJ3biIgeD0iMjQ5LjIyNjA2OTU1NjE4ODc4IiB5PSIxMDguOTE4MjI4NzAzNTEyOTEiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmQyN2EiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6My42cyIvPjxyZWN0IGNsYXNzPSJ3biIgeD0iMjQyLjIyNjA2OTU1NjE4ODc4IiB5PSIxMTcuOTE4MjI4NzAzNTEyOTEiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmQyN2EiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6My44cyIvPjxyZWN0IGNsYXNzPSJ3biIgeD0iMjM1LjIyNjA2OTU1NjE4ODc4IiB5PSIxMjYuOTE4MjI4NzAzNTEyOTEiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmQyN2EiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6MC43cyIvPjxyZWN0IGNsYXNzPSJ3biIgeD0iMjU4Ljg1MzU4MTM0Njk2ODkiIHk9IjUyLjI0NzUxODA5OTQ5NDA0NCIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZDI3YSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheToxLjlzIi8+PHJlY3QgY2xhc3M9InduIiB4PSIyNjUuODUzNTgxMzQ2OTY4OSIgeT0iNzkuMjQ3NTE4MDk5NDk0MDQiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmQyN2EiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6MC45cyIvPjxyZWN0IGNsYXNzPSJ3biIgeD0iMjU4Ljg1MzU4MTM0Njk2ODkiIHk9Ijg4LjI0NzUxODA5OTQ5NDA0IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZkMjdhIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjAuNHMiLz48cmVjdCBjbGFzcz0id24iIHg9IjI2NS44NTM1ODEzNDY5Njg5IiB5PSIxMjQuMjQ3NTE4MDk5NDk0MDQiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmQyN2EiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6My42cyIvPjxyZWN0IGNsYXNzPSJ3biIgeD0iMjg1LjA3Mzc4NzUxMDQyOTQiIHk9IjU1LjUyNzY3MTA2MjE2NzU3IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZkMjdhIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjIuMHMiLz48cmVjdCBjbGFzcz0id24iIHg9IjI5Mi4wNzM3ODc1MTA0Mjk0IiB5PSI1NS41Mjc2NzEwNjIxNjc1NyIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZDI3YSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheToyLjBzIi8+PHJlY3QgY2xhc3M9InduIiB4PSIyODUuMDczNzg3NTEwNDI5NCIgeT0iODIuNTI3NjcxMDYyMTY3NTciIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmQyN2EiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6MS4ycyIvPjxyZWN0IGNsYXNzPSJ3biIgeD0iMjc4LjA3Mzc4NzUxMDQyOTQiIHk9IjkxLjUyNzY3MTA2MjE2NzU3IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZkMjdhIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjIuN3MiLz48cmVjdCBjbGFzcz0id24iIHg9IjI4NS4wNzM3ODc1MTA0Mjk0IiB5PSI5MS41Mjc2NzEwNjIxNjc1NyIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZDI3YSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTozLjJzIi8+PHJlY3QgY2xhc3M9InduIiB4PSIyOTIuMDczNzg3NTEwNDI5NCIgeT0iMTI3LjUyNzY3MTA2MjE2NzU3IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZkMjdhIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjEuOHMiLz48cmVjdCBjbGFzcz0id24iIHg9IjMyNy4xNTYxNjM5MTE0MDc5IiB5PSIzMi4zMDMyODAxNTcxNzgzMSIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZDI3YSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTowLjJzIi8+PHJlY3QgY2xhc3M9InduIiB4PSIzMDYuMTU2MTYzOTExNDA3OSIgeT0iNDEuMzAzMjgwMTU3MTc4MzEiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmQyN2EiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6Mi4ycyIvPjxyZWN0IGNsYXNzPSJ3biIgeD0iMzIwLjE1NjE2MzkxMTQwNzkiIHk9IjQxLjMwMzI4MDE1NzE3ODMxIiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZkMjdhIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjEuN3MiLz48cmVjdCBjbGFzcz0id24iIHg9IjMyNy4xNTYxNjM5MTE0MDc5IiB5PSI0MS4zMDMyODAxNTcxNzgzMSIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZDI3YSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTowLjlzIi8+PHJlY3QgY2xhc3M9InduIiB4PSIzMzQuMTU2MTYzOTExNDA3OSIgeT0iNDEuMzAzMjgwMTU3MTc4MzEiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmQyN2EiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6Mi40cyIvPjxyZWN0IGNsYXNzPSJ3biIgeD0iMzA2LjE1NjE2MzkxMTQwNzkiIHk9IjUwLjMwMzI4MDE1NzE3ODMxIiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZkMjdhIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjAuM3MiLz48cmVjdCBjbGFzcz0id24iIHg9IjMwNi4xNTYxNjM5MTE0MDc5IiB5PSI1OS4zMDMyODAxNTcxNzgzMSIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZDI3YSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheToyLjNzIi8+PHJlY3QgY2xhc3M9InduIiB4PSIzMjAuMTU2MTYzOTExNDA3OSIgeT0iNjguMzAzMjgwMTU3MTc4MyIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZDI3YSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTozLjJzIi8+PHJlY3QgY2xhc3M9InduIiB4PSIzMzQuMTU2MTYzOTExNDA3OSIgeT0iNjguMzAzMjgwMTU3MTc4MyIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZDI3YSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheToxLjFzIi8+PHJlY3QgY2xhc3M9InduIiB4PSIzMDYuMTU2MTYzOTExNDA3OSIgeT0iNzcuMzAzMjgwMTU3MTc4MyIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZDI3YSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheToyLjNzIi8+PHJlY3QgY2xhc3M9InduIiB4PSIzMTMuMTU2MTYzOTExNDA3OSIgeT0iNzcuMzAzMjgwMTU3MTc4MyIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZDI3YSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTowLjFzIi8+PHJlY3QgY2xhc3M9InduIiB4PSIzMjcuMTU2MTYzOTExNDA3OSIgeT0iNzcuMzAzMjgwMTU3MTc4MyIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZDI3YSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTowLjJzIi8+PHJlY3QgY2xhc3M9InduIiB4PSIzMTMuMTU2MTYzOTExNDA3OSIgeT0iODYuMzAzMjgwMTU3MTc4MyIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZDI3YSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTowLjFzIi8+PHJlY3QgY2xhc3M9InduIiB4PSIzMjcuMTU2MTYzOTExNDA3OSIgeT0iODYuMzAzMjgwMTU3MTc4MyIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZDI3YSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheToxLjFzIi8+PHJlY3QgY2xhc3M9InduIiB4PSIzMjAuMTU2MTYzOTExNDA3OSIgeT0iOTUuMzAzMjgwMTU3MTc4MyIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZDI3YSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheToyLjVzIi8+PHJlY3QgY2xhc3M9InduIiB4PSIzMzQuMTU2MTYzOTExNDA3OSIgeT0iOTUuMzAzMjgwMTU3MTc4MyIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZDI3YSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTowLjFzIi8+PHJlY3QgY2xhc3M9InduIiB4PSIzMjAuMTU2MTYzOTExNDA3OSIgeT0iMTA0LjMwMzI4MDE1NzE3ODMiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmQyN2EiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6MC41cyIvPjxyZWN0IGNsYXNzPSJ3biIgeD0iMzM0LjE1NjE2MzkxMTQwNzkiIHk9IjExMy4zMDMyODAxNTcxNzgzIiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZkMjdhIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjQuMHMiLz48cmVjdCBjbGFzcz0id24iIHg9IjMwNi4xNTYxNjM5MTE0MDc5IiB5PSIxMjIuMzAzMjgwMTU3MTc4MyIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZDI3YSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTozLjBzIi8+PHJlY3QgY2xhc3M9InduIiB4PSIzMjcuMTU2MTYzOTExNDA3OSIgeT0iMTIyLjMwMzI4MDE1NzE3ODMiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmQyN2EiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6MC4xcyIvPjxyZWN0IGNsYXNzPSJ3biIgeD0iMzU5LjY3NTE1NDI5MTg3MzQiIHk9IjExMS4xMTkwNjk2MTM1NzE3OCIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZDI3YSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTowLjJzIi8+PHJlY3QgY2xhc3M9InduIiB4PSIzODQuMjcxNzUyNDc5MTQ3MDQiIHk9Ijc4Ljg2MTQxMDM0ODE0NTk1IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZkMjdhIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjEuOHMiLz48cmVjdCBjbGFzcz0id24iIHg9IjM5OC4yNzE3NTI0NzkxNDcwNCIgeT0iNzguODYxNDEwMzQ4MTQ1OTUiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmQyN2EiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6My42cyIvPjxyZWN0IGNsYXNzPSJ3biIgeD0iMzc3LjI3MTc1MjQ3OTE0NzA0IiB5PSI4Ny44NjE0MTAzNDgxNDU5NSIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZDI3YSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTowLjVzIi8+PHJlY3QgY2xhc3M9InduIiB4PSIzODQuMjcxNzUyNDc5MTQ3MDQiIHk9Ijg3Ljg2MTQxMDM0ODE0NTk1IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZkMjdhIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjMuOXMiLz48cmVjdCBjbGFzcz0id24iIHg9IjM5OC4yNzE3NTI0NzkxNDcwNCIgeT0iODcuODYxNDEwMzQ4MTQ1OTUiIHdpZHRoPSIzIiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmQyN2EiIHN0eWxlPSJhbmltYXRpb24tZGVsYXk6Mi4ycyIvPjxyZWN0IGNsYXNzPSJ3biIgeD0iMzg0LjI3MTc1MjQ3OTE0NzA0IiB5PSI5Ni44NjE0MTAzNDgxNDU5NSIgd2lkdGg9IjMiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZDI3YSIgc3R5bGU9ImFuaW1hdGlvbi1kZWxheTozLjFzIi8+PHJlY3QgY2xhc3M9InduIiB4PSIzOTEuMjcxNzUyNDc5MTQ3MDQiIHk9Ijk2Ljg2MTQxMDM0ODE0NTk1IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZkMjdhIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjIuNnMiLz48cmVjdCBjbGFzcz0id24iIHg9IjM4NC4yNzE3NTI0NzkxNDcwNCIgeT0iMTA1Ljg2MTQxMDM0ODE0NTk1IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZkMjdhIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjAuOHMiLz48cmVjdCBjbGFzcz0id24iIHg9IjM4NC4yNzE3NTI0NzkxNDcwNCIgeT0iMTE0Ljg2MTQxMDM0ODE0NTk1IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZkMjdhIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjEuNXMiLz48cmVjdCBjbGFzcz0id24iIHg9IjM3Ny4yNzE3NTI0NzkxNDcwNCIgeT0iMTIzLjg2MTQxMDM0ODE0NTk1IiB3aWR0aD0iMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZkMjdhIiBzdHlsZT0iYW5pbWF0aW9uLWRlbGF5OjMuN3MiLz48L3N2Zz4=",    bg: "#2d1a86" }
+  ],
+  "krem-melati": [
+    { nama: "Ilustrasi pengantin", img: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjMwIiBhcmlhLWxhYmVsPSJJbHVzdHJhc2kgcGVuZ2FudGluIj48ZyBzdHJva2U9IiM2YjU0NDQiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMzIgMjE1Yy02LTYwIDQtMTI4IDM0LTEzNiAyOCA4IDM4IDc2IDMwIDEzNnoiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNOTYgMjE1VjEyMGMwLTE0IDEyLTI0IDM0LTI0czM0IDEwIDM0IDI0djk1eiIgZmlsbD0iIzJmMmEyYiIvPjxwYXRoIGQ9Ik0xMTggOThsMTIgNDAgMTItNDB6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTEzMCAxMTJsLTQgMTQgNCAyMCA0LTIweiIgZmlsbD0iIzJmMmEyYiIvPjxjaXJjbGUgY3g9IjY2IiBjeT0iODIiIHI9IjI0IiBmaWxsPSIjZmZkOWJmIi8+PHBhdGggZD0iTTQwIDg0YzAtMzAgNTItMzAgNTIgMGw4IDQwYy0yNCA2LTQ2IDYtNjggMHoiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii45Ii8+PGNpcmNsZSBjeD0iNjYiIGN5PSI4OCIgcj0iMTkiIGZpbGw9IiNmZmQ5YmYiLz48Y2lyY2xlIGN4PSIxMzAiIGN5PSI3MiIgcj0iMjYiIGZpbGw9IiNmZmQ5YmYiLz48cGF0aCBkPSJNMTA0IDcwYzItMjYgNTAtMzAgNTIgMC0xNC0xMC0zOC0xMi01MiAweiIgZmlsbD0iIzNhMmEyMiIvPjwvZz48ZyBmaWxsPSIjM2EyYTIyIj48Y2lyY2xlIGN4PSI2MCIgY3k9IjkwIiByPSIyLjIiLz48Y2lyY2xlIGN4PSI3MyIgY3k9IjkwIiByPSIyLjIiLz48Y2lyY2xlIGN4PSIxMjIiIGN5PSI3NiIgcj0iMi4yIi8+PGNpcmNsZSBjeD0iMTM3IiBjeT0iNzYiIHI9IjIuMiIvPjwvZz48ZyBzdHJva2U9IiMzYTJhMjIiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNNjIgOThxNSA0IDEwIDAiLz48cGF0aCBkPSJNMTI1IDg2cTUgNCAxMCAwIi8+PC9nPjxnIHN0cm9rZT0iIzZiNTQ0NCIgc3Ryb2tlLXdpZHRoPSIyLjUiPjxjaXJjbGUgY3g9Ijg2IiBjeT0iMTUwIiByPSI5IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iODAiIGN5PSIxNDQiIHI9IjYiIGZpbGw9IiNmN2E5YjgiLz48Y2lyY2xlIGN4PSI5MiIgY3k9IjE0NSIgcj0iNiIgZmlsbD0iI2ZmZiIvPjwvZz48L3N2Zz4=", bg: "#fdf6ea" },
+    { nama: "Rangkaian melati",    img: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMjUwIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZD0iTTUyIDUwIFE0NiAxMzAgNTQgMTUwIiBzdHJva2U9IiM4ZmFlNWQiIHN0cm9rZS13aWR0aD0iNSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTY2IDUwIFE2MCAxMzAgNjggMTY4IiBzdHJva2U9IiM4ZmFlNWQiIHN0cm9rZS13aWR0aD0iNSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTgwIDUwIFE3NCAxMzAgODIgMTg2IiBzdHJva2U9IiM4ZmFlNWQiIHN0cm9rZS13aWR0aD0iNSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTk0IDUwIFE4OCAxMzAgOTYgMjA0IiBzdHJva2U9IiM4ZmFlNWQiIHN0cm9rZS13aWR0aD0iNSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTEwOCA1MCBRMTAyIDEzMCAxMTAgMjIyIiBzdHJva2U9IiM4ZmFlNWQiIHN0cm9rZS13aWR0aD0iNSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMTI4IiBjeT0iMTQiIHI9IjciIGZpbGw9IiNmM2U0NmEiIHN0cm9rZT0iI2UxY2Y1NSIvPjxjaXJjbGUgY3g9IjEyNS41IiBjeT0iMzYiIHI9IjciIGZpbGw9IiNmM2U0NmEiIHN0cm9rZT0iI2UxY2Y1NSIvPjxjaXJjbGUgY3g9IjEyMyIgY3k9IjU4IiByPSI3IiBmaWxsPSIjZjNlNDZhIiBzdHJva2U9IiNlMWNmNTUiLz48Y2lyY2xlIGN4PSIxMjAuNSIgY3k9IjgwIiByPSI3IiBmaWxsPSIjZjNlNDZhIiBzdHJva2U9IiNlMWNmNTUiLz48Y2lyY2xlIGN4PSIxMTgiIGN5PSIxMDIiIHI9IjciIGZpbGw9IiNmM2U0NmEiIHN0cm9rZT0iI2UxY2Y1NSIvPjxjaXJjbGUgY3g9IjExNS41IiBjeT0iMTI0IiByPSI3IiBmaWxsPSIjZjNlNDZhIiBzdHJva2U9IiNlMWNmNTUiLz48Y2lyY2xlIGN4PSIxMTMiIGN5PSIxNDYiIHI9IjciIGZpbGw9IiNmM2U0NmEiIHN0cm9rZT0iI2UxY2Y1NSIvPjxjaXJjbGUgY3g9IjExMC41IiBjeT0iMTY4IiByPSI3IiBmaWxsPSIjZjNlNDZhIiBzdHJva2U9IiNlMWNmNTUiLz48Y2lyY2xlIGN4PSIxMDgiIGN5PSIxOTAiIHI9IjciIGZpbGw9IiNmM2U0NmEiIHN0cm9rZT0iI2UxY2Y1NSIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDExMCA0MCkiPjxlbGxpcHNlIHJ4PSI4LjI1IiByeT0iMTUiIGN5PSItMTAuNSIgdHJhbnNmb3JtPSJyb3RhdGUoMCkiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2U0ZGZjZiIgc3Ryb2tlLXdpZHRoPSIxIi8+PGVsbGlwc2Ugcng9IjguMjUiIHJ5PSIxNSIgY3k9Ii0xMC41IiB0cmFuc2Zvcm09InJvdGF0ZSg3MikiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2U0ZGZjZiIgc3Ryb2tlLXdpZHRoPSIxIi8+PGVsbGlwc2Ugcng9IjguMjUiIHJ5PSIxNSIgY3k9Ii0xMC41IiB0cmFuc2Zvcm09InJvdGF0ZSgxNDQpIiBmaWxsPSIjZmZmIiBzdHJva2U9IiNlNGRmY2YiIHN0cm9rZS13aWR0aD0iMSIvPjxlbGxpcHNlIHJ4PSI4LjI1IiByeT0iMTUiIGN5PSItMTAuNSIgdHJhbnNmb3JtPSJyb3RhdGUoMjE2KSIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZTRkZmNmIiBzdHJva2Utd2lkdGg9IjEiLz48ZWxsaXBzZSByeD0iOC4yNSIgcnk9IjE1IiBjeT0iLTEwLjUiIHRyYW5zZm9ybT0icm90YXRlKDI4OCkiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2U0ZGZjZiIgc3Ryb2tlLXdpZHRoPSIxIi8+PGNpcmNsZSByPSI0LjUiIGZpbGw9IiNmNGUzOGEiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODIgNTIpIj48ZWxsaXBzZSByeD0iNy4xNSIgcnk9IjEzIiBjeT0iLTkuMSIgdHJhbnNmb3JtPSJyb3RhdGUoMCkiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2U0ZGZjZiIgc3Ryb2tlLXdpZHRoPSIxIi8+PGVsbGlwc2Ugcng9IjcuMTUiIHJ5PSIxMyIgY3k9Ii05LjEiIHRyYW5zZm9ybT0icm90YXRlKDcyKSIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZTRkZmNmIiBzdHJva2Utd2lkdGg9IjEiLz48ZWxsaXBzZSByeD0iNy4xNSIgcnk9IjEzIiBjeT0iLTkuMSIgdHJhbnNmb3JtPSJyb3RhdGUoMTQ0KSIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZTRkZmNmIiBzdHJva2Utd2lkdGg9IjEiLz48ZWxsaXBzZSByeD0iNy4xNSIgcnk9IjEzIiBjeT0iLTkuMSIgdHJhbnNmb3JtPSJyb3RhdGUoMjE2KSIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZTRkZmNmIiBzdHJva2Utd2lkdGg9IjEiLz48ZWxsaXBzZSByeD0iNy4xNSIgcnk9IjEzIiBjeT0iLTkuMSIgdHJhbnNmb3JtPSJyb3RhdGUoMjg4KSIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZTRkZmNmIiBzdHJva2Utd2lkdGg9IjEiLz48Y2lyY2xlIHI9IjMuOSIgZmlsbD0iI2Y0ZTM4YSIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1NiA0MCkiPjxlbGxpcHNlIHJ4PSI3LjcwMDAwMDAwMDAwMDAwMSIgcnk9IjE0IiBjeT0iLTkuNzk5OTk5OTk5OTk5OTk5IiB0cmFuc2Zvcm09InJvdGF0ZSgwKSIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZTRkZmNmIiBzdHJva2Utd2lkdGg9IjEiLz48ZWxsaXBzZSByeD0iNy43MDAwMDAwMDAwMDAwMDEiIHJ5PSIxNCIgY3k9Ii05Ljc5OTk5OTk5OTk5OTk5OSIgdHJhbnNmb3JtPSJyb3RhdGUoNzIpIiBmaWxsPSIjZmZmIiBzdHJva2U9IiNlNGRmY2YiIHN0cm9rZS13aWR0aD0iMSIvPjxlbGxpcHNlIHJ4PSI3LjcwMDAwMDAwMDAwMDAwMSIgcnk9IjE0IiBjeT0iLTkuNzk5OTk5OTk5OTk5OTk5IiB0cmFuc2Zvcm09InJvdGF0ZSgxNDQpIiBmaWxsPSIjZmZmIiBzdHJva2U9IiNlNGRmY2YiIHN0cm9rZS13aWR0aD0iMSIvPjxlbGxpcHNlIHJ4PSI3LjcwMDAwMDAwMDAwMDAwMSIgcnk9IjE0IiBjeT0iLTkuNzk5OTk5OTk5OTk5OTk5IiB0cmFuc2Zvcm09InJvdGF0ZSgyMTYpIiBmaWxsPSIjZmZmIiBzdHJva2U9IiNlNGRmY2YiIHN0cm9rZS13aWR0aD0iMSIvPjxlbGxpcHNlIHJ4PSI3LjcwMDAwMDAwMDAwMDAwMSIgcnk9IjE0IiBjeT0iLTkuNzk5OTk5OTk5OTk5OTk5IiB0cmFuc2Zvcm09InJvdGF0ZSgyODgpIiBmaWxsPSIjZmZmIiBzdHJva2U9IiNlNGRmY2YiIHN0cm9rZS13aWR0aD0iMSIvPjxjaXJjbGUgcj0iNC4yIiBmaWxsPSIjZjRlMzhhIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDk2IDc4KSI+PGVsbGlwc2Ugcng9IjYuNjAwMDAwMDAwMDAwMDAwNSIgcnk9IjEyIiBjeT0iLTguMzk5OTk5OTk5OTk5OTk5IiB0cmFuc2Zvcm09InJvdGF0ZSgwKSIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZTRkZmNmIiBzdHJva2Utd2lkdGg9IjEiLz48ZWxsaXBzZSByeD0iNi42MDAwMDAwMDAwMDAwMDA1IiByeT0iMTIiIGN5PSItOC4zOTk5OTk5OTk5OTk5OTkiIHRyYW5zZm9ybT0icm90YXRlKDcyKSIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZTRkZmNmIiBzdHJva2Utd2lkdGg9IjEiLz48ZWxsaXBzZSByeD0iNi42MDAwMDAwMDAwMDAwMDA1IiByeT0iMTIiIGN5PSItOC4zOTk5OTk5OTk5OTk5OTkiIHRyYW5zZm9ybT0icm90YXRlKDE0NCkiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2U0ZGZjZiIgc3Ryb2tlLXdpZHRoPSIxIi8+PGVsbGlwc2Ugcng9IjYuNjAwMDAwMDAwMDAwMDAwNSIgcnk9IjEyIiBjeT0iLTguMzk5OTk5OTk5OTk5OTk5IiB0cmFuc2Zvcm09InJvdGF0ZSgyMTYpIiBmaWxsPSIjZmZmIiBzdHJva2U9IiNlNGRmY2YiIHN0cm9rZS13aWR0aD0iMSIvPjxlbGxpcHNlIHJ4PSI2LjYwMDAwMDAwMDAwMDAwMDUiIHJ5PSIxMiIgY3k9Ii04LjM5OTk5OTk5OTk5OTk5OSIgdHJhbnNmb3JtPSJyb3RhdGUoMjg4KSIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZTRkZmNmIiBzdHJva2Utd2lkdGg9IjEiLz48Y2lyY2xlIHI9IjMuNTk5OTk5OTk5OTk5OTk5NiIgZmlsbD0iI2Y0ZTM4YSIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2OCA3NikiPjxlbGxpcHNlIHJ4PSI2LjYwMDAwMDAwMDAwMDAwMDUiIHJ5PSIxMiIgY3k9Ii04LjM5OTk5OTk5OTk5OTk5OSIgdHJhbnNmb3JtPSJyb3RhdGUoMCkiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2U0ZGZjZiIgc3Ryb2tlLXdpZHRoPSIxIi8+PGVsbGlwc2Ugcng9IjYuNjAwMDAwMDAwMDAwMDAwNSIgcnk9IjEyIiBjeT0iLTguMzk5OTk5OTk5OTk5OTk5IiB0cmFuc2Zvcm09InJvdGF0ZSg3MikiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2U0ZGZjZiIgc3Ryb2tlLXdpZHRoPSIxIi8+PGVsbGlwc2Ugcng9IjYuNjAwMDAwMDAwMDAwMDAwNSIgcnk9IjEyIiBjeT0iLTguMzk5OTk5OTk5OTk5OTk5IiB0cmFuc2Zvcm09InJvdGF0ZSgxNDQpIiBmaWxsPSIjZmZmIiBzdHJva2U9IiNlNGRmY2YiIHN0cm9rZS13aWR0aD0iMSIvPjxlbGxpcHNlIHJ4PSI2LjYwMDAwMDAwMDAwMDAwMDUiIHJ5PSIxMiIgY3k9Ii04LjM5OTk5OTk5OTk5OTk5OSIgdHJhbnNmb3JtPSJyb3RhdGUoMjE2KSIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZTRkZmNmIiBzdHJva2Utd2lkdGg9IjEiLz48ZWxsaXBzZSByeD0iNi42MDAwMDAwMDAwMDAwMDA1IiByeT0iMTIiIGN5PSItOC4zOTk5OTk5OTk5OTk5OTkiIHRyYW5zZm9ybT0icm90YXRlKDI4OCkiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2U0ZGZjZiIgc3Ryb2tlLXdpZHRoPSIxIi8+PGNpcmNsZSByPSIzLjU5OTk5OTk5OTk5OTk5OTYiIGZpbGw9IiNmNGUzOGEiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTI0IDcwKSI+PGVsbGlwc2Ugcng9IjYuMDUwMDAwMDAwMDAwMDAxIiByeT0iMTEiIGN5PSItNy42OTk5OTk5OTk5OTk5OTkiIHRyYW5zZm9ybT0icm90YXRlKDApIiBmaWxsPSIjZmZmIiBzdHJva2U9IiNlNGRmY2YiIHN0cm9rZS13aWR0aD0iMSIvPjxlbGxpcHNlIHJ4PSI2LjA1MDAwMDAwMDAwMDAwMSIgcnk9IjExIiBjeT0iLTcuNjk5OTk5OTk5OTk5OTk5IiB0cmFuc2Zvcm09InJvdGF0ZSg3MikiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2U0ZGZjZiIgc3Ryb2tlLXdpZHRoPSIxIi8+PGVsbGlwc2Ugcng9IjYuMDUwMDAwMDAwMDAwMDAxIiByeT0iMTEiIGN5PSItNy42OTk5OTk5OTk5OTk5OTkiIHRyYW5zZm9ybT0icm90YXRlKDE0NCkiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2U0ZGZjZiIgc3Ryb2tlLXdpZHRoPSIxIi8+PGVsbGlwc2Ugcng9IjYuMDUwMDAwMDAwMDAwMDAxIiByeT0iMTEiIGN5PSItNy42OTk5OTk5OTk5OTk5OTkiIHRyYW5zZm9ybT0icm90YXRlKDIxNikiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2U0ZGZjZiIgc3Ryb2tlLXdpZHRoPSIxIi8+PGVsbGlwc2Ugcng9IjYuMDUwMDAwMDAwMDAwMDAxIiByeT0iMTEiIGN5PSItNy42OTk5OTk5OTk5OTk5OTkiIHRyYW5zZm9ybT0icm90YXRlKDI4OCkiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2U0ZGZjZiIgc3Ryb2tlLXdpZHRoPSIxIi8+PGNpcmNsZSByPSIzLjMiIGZpbGw9IiNmNGUzOGEiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDQgNjgpIj48ZWxsaXBzZSByeD0iNS41IiByeT0iMTAiIGN5PSItNyIgdHJhbnNmb3JtPSJyb3RhdGUoMCkiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2U0ZGZjZiIgc3Ryb2tlLXdpZHRoPSIxIi8+PGVsbGlwc2Ugcng9IjUuNSIgcnk9IjEwIiBjeT0iLTciIHRyYW5zZm9ybT0icm90YXRlKDcyKSIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZTRkZmNmIiBzdHJva2Utd2lkdGg9IjEiLz48ZWxsaXBzZSByeD0iNS41IiByeT0iMTAiIGN5PSItNyIgdHJhbnNmb3JtPSJyb3RhdGUoMTQ0KSIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZTRkZmNmIiBzdHJva2Utd2lkdGg9IjEiLz48ZWxsaXBzZSByeD0iNS41IiByeT0iMTAiIGN5PSItNyIgdHJhbnNmb3JtPSJyb3RhdGUoMjE2KSIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZTRkZmNmIiBzdHJva2Utd2lkdGg9IjEiLz48ZWxsaXBzZSByeD0iNS41IiByeT0iMTAiIGN5PSItNyIgdHJhbnNmb3JtPSJyb3RhdGUoMjg4KSIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZTRkZmNmIiBzdHJva2Utd2lkdGg9IjEiLz48Y2lyY2xlIHI9IjMiIGZpbGw9IiNmNGUzOGEiLz48L2c+PC9zdmc+",    bg: "#fdf6ea" }
+  ],
+  "vintage-old-money": [
+    { nama: "Gereja",        img: "data:image/svg+xml;base64,PHN2ZyBmaWxsPSJub25lIiBzdHJva2U9IiNlOGQzYTMiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDY0IDY0Ij48cGF0aCBkPSJNMzIgNHYxME0yOCA4aDhNMjAgMjZsMTItMTIgMTIgMTJ2MjhIMjB6TTEwIDU0VjM4bDEwLTZNNTQgNTRWMzhsLTEwLTZNMjggNTRWNDJhNCA0IDAgMCAxIDggMHYxMk02IDU0aDUyIi8+PC9zdmc+", bg: "#3a281c" },
+    { nama: "Cincin",        img: "data:image/svg+xml;base64,PHN2ZyBmaWxsPSJub25lIiBzdHJva2U9IiNlOGQzYTMiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDY0IDY0Ij48Y2lyY2xlIGN4PSIyNSIgY3k9IjQwIiByPSIxMyIvPjxjaXJjbGUgY3g9IjQwIiBjeT0iNDAiIHI9IjEzIi8+PHBhdGggZD0iTTIwIDE2bDQtNmg5bDQgNi04LjUwMCA4eiIvPjwvc3ZnPg==", bg: "#3a281c" },
+    { nama: "Ramah tamah",   img: "data:image/svg+xml;base64,PHN2ZyBmaWxsPSJub25lIiBzdHJva2U9IiNlOGQzYTMiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDY0IDY0Ij48cGF0aCBkPSJNMTIgMTBoMTdsLTIgMTdhNi41MDAgNi41MDAgMCAwIDEtMTMgMHpNMzUgMTBoMTdsLTIgMTdhNi41MDAgNi41MDAgMCAwIDEtMTMgMHpNMjAuNTAwIDMzdjE0TTQzLjUwMCAzM3YxNE0xNCA0OGgxM00zNyA0OGgxM00yMiA1NmgyMCIvPjwvc3ZnPg==",  bg: "#3a281c" },
+    { nama: "Makan malam",   img: "data:image/svg+xml;base64,PHN2ZyBmaWxsPSJub25lIiBzdHJva2U9IiNlOGQzYTMiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDY0IDY0Ij48Y2lyY2xlIGN4PSIzMiIgY3k9IjM4IiByPSIxMiIvPjxwYXRoIGQ9Ik0xMyAyNGMzLTkgMTItOSAxNC0xTTM3IDIzYzMtOCAxMS04IDE0IDFNMTAgNTZsNy0xNU01NCA1NmwtNy0xNU0yMCA1NmgyNE0yNiAxNGMyLTQgMTAtNCAxMiAwIi8+PC9zdmc+",   bg: "#3a281c" }
+  ],
+  "jogja-klasik": [
+    { nama: "Pengantin Jogja", img: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMjAwIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iI2U5ZGNjMCIvPjxjaXJjbGUgY3g9IjExMCIgY3k9IjgwIiByPSIyNiIgZmlsbD0iI2I4OGE2YSIvPjxwYXRoIGQ9Ik02MCAyMDBjMC02MCAyMC04NCA1MC04NHM1MCAyNCA1MCA4NHoiIGZpbGw9IiM0YTU1NjgiLz48Y2lyY2xlIGN4PSIxOTUiIGN5PSI4OCIgcj0iMjQiIGZpbGw9IiNjOTk4N2EiLz48cGF0aCBkPSJNMTUwIDIwMGMwLTU0IDE4LTc2IDQ1LTc2czQ1IDIyIDQ1IDc2eiIgZmlsbD0iIzdhMmEzMyIvPjx0ZXh0IHg9IjE1MCIgeT0iMTkwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzZlMWYyYSI+R2FudGkgZGVuZ2FuIGFzc2V0cy9mb3RvLmpwZzwvdGV4dD48L3N2Zz4K", bg: "#f6f0df" }
+  ]
+};
+
+/* 3. DAFTAR TEMA
+   CARA MENAMBAH TEMA BARU: salin satu baris { ... }, tempel di bawah baris terakhir
+   (jangan lupa koma), lalu ubah isinya.
+   Gambar pratinjau: unggah file ke folder assets/themes/ dengan nama  <id>.jpg
+   (contoh: assets/themes/melati-putih.jpg). Tanpa gambar, kartu memakai desain warna otomatis.
+
+   id        : huruf kecil dan tanda hubung, harus unik
+   tags      : label gaya, otomatis jadi tombol filter
+   harga     : harga untuk masa aktif paket pertama.  coret: harga sebelum diskon (0 = tanpa diskon)
+   warna     : [latar, aksen lembut, warna teks/hiasan]
+   nm, tgl   : nama dan tanggal contoh yang tampil di kartu
+   badge     : opsional, mis. "Baru rilis"       unggulan: true = tampil di slide beranda
+   plus      : opsional, fitur tambahan di luar BASE
+   fitur     : opsional, daftar fitur sendiri (menggantikan BASE + plus)
+   demo      : opsional, alamat halaman demo undangan, mis. "undangan-vintage/index.html".
+               Dipakai tombol "Coba langsung" dan "Pratinjau langsung di sini". Kosong = template standar.                                             */
+const BASE = ["Tautan tamu personal", "RSVP online", "Galeri foto", "Musik latar", "Peta lokasi"];
+const THEMES = [
+  { id: "cinema-lantern", nama: "Cinema Lantern", tags: ["Modern", "Romantis", "Sinematik"], harga: 229000, coret: 0, warna: ["#1b1160", "#4b2a9a", "#ffb347"], nm: "Alya & Bima", tgl: "12 September 2027", badge: "Baru", demo: "undangan-sinema/index.html", desc: "Undangan berbentuk film: langit malam, layar bioskop, lalu festival lentera. Ketuk untuk lanjut, tahan untuk jeda.", fitur: ["Film pembuka interaktif", "Tautan tamu personal", "Detail acara di dalam lentera", "Hitung mundur acara", "Konfirmasi lewat WhatsApp", "Amplop digital", "Musik latar"] },
+  { id: "jogja-klasik", nama: "Jogja Klasik", tags: ["Klasik", "Tradisional", "Ilustrasi"], harga: 189000, coret: 0, warna: ["#f6f0df", "#e9dcc0", "#7a2a33"], nm: "Sekar & Raka", tgl: "16 Januari 2027", badge: "Baru", demo: "undangan-jogja/index.html", desc: "Ilustrasi pengantin bernuansa Jogja di atas motif batik emas. Geser antar halaman seperti buku cerita.", fitur: ["Tautan tamu personal", "Konfirmasi lewat WhatsApp", "Peta lokasi Google Maps", "Hitung mundur acara", "Musik latar", "Navigasi geser antar halaman"] },
+  { id: "vintage-old-money", nama: "Old Money Vintage", tags: ["Klasik", "Mewah", "Elegan"], harga: 249000, coret: 299000, warna: ["#3a281c", "#e9d3a3", "#c9a96e"], nm: "Olivia & Ethan", tgl: "13 Oktober 2029", unggulan: true, badge: "Demo lengkap", demo: "undangan-vintage/index.html", desc: "Cokelat espresso, bingkai emas berornamen, dan tiket bersegel lilin. Mewah dan berkelas.", plus: ["Amplop digital", "Rangkaian acara", "Ucapan tamu", "Hitung mundur acara"] },
+  { id: "petal-romantis", nama: "Petal Romantis", tags: ["Romantis", "Floral", "Elegan"], harga: 199000, coret: 0, warna: ["#fffafb", "#fbe3ea", "#a8324f"], nm: "Alya & Bima", tgl: "12 September 2027", unggulan: true, badge: "Demo lengkap", demo: "undangan-romantis/index.html", desc: "Kelopak bunga berjatuhan, tirai yang membuka, dan banyak pop-up interaktif.", plus: ["Amplop digital", "Kisah kami", "Galeri interaktif"] },
+  { id: "krem-melati", nama: "Krem Melati", tags: ["Floral", "Rustic"], harga: 179000, coret: 0, warna: ["#fdf6ea", "#ebe2cf", "#5a4638"], nm: "Willow & Kala", tgl: "20 Juli 2027", unggulan: true, badge: "Demo lengkap", demo: "undangan-krem/index.html", desc: "Krem hangat dengan melati, polaroid, dan amplop hijau sage. Manis dan hangat.", plus: ["Amplop digital", "Hitung mundur acara"] },
+  { id: "bright-simple", nama: "Bright Simple", tags: ["Minimalis", "Modern"], harga: 129000, coret: 0, warna: ["#ffffff", "#fdeef1", "#b94a62"], nm: "Alya & Bima", tgl: "12 September 2027", badge: "Demo lengkap", demo: "undangan-simple/index.html", desc: "Bersih dan ceria dengan banyak ruang putih. Cepat dibuka dan mudah dibaca.", plus: ["Amplop digital", "Hitung mundur acara"] },
+  { id: "melati-putih",  nama: "Melati Putih",  tags: ["Floral", "Elegan"],      harga: 149000, coret: 199000, warna: ["#ffffff", "#fbe3ea", "#8a3a52"], nm: "Alya & Bima",   tgl: "12 September 2027", unggulan: true, desc: "Rangkaian melati halus di atas putih bersih. Terasa suci, lembut, dan hangat.", plus: ["Amplop digital"] },
+  { id: "rose-quartz",   nama: "Rose Quartz",   tags: ["Elegan", "Romantis"],    harga: 179000, coret: 229000, warna: ["#fff7f9", "#f6cfd9", "#7d2f47"], nm: "Sinta & Dimas", tgl: "21 November 2027",  unggulan: true, badge: "Baru rilis", desc: "Gradasi merah muda lembut dengan bingkai klasik yang anggun.", plus: ["Amplop digital", "Hitung mundur acara"] },
+  { id: "golden-hour",   nama: "Golden Hour",   tags: ["Elegan", "Mewah"],       harga: 199000, coret: 249000, warna: ["#fffdf6", "#f7e6bd", "#7a5a1e"], nm: "Maya & Reza",   tgl: "30 Januari 2028",   unggulan: true, badge: "Paket eksklusif", desc: "Nuansa emas muda seperti cahaya sore. Mewah tanpa terasa berat.", plus: ["Amplop digital", "Hitung mundur acara", "Video pembuka"] },
+  { id: "lavender-mist", nama: "Lavender Mist", tags: ["Floral", "Romantis"],    harga: 139000, coret: 0,      warna: ["#fdfbff", "#e6dcf5", "#5d4688"], nm: "Tiara & Galih", tgl: "18 Desember 2027",  unggulan: true, badge: "Baru rilis", desc: "Lavender berkabut yang menenangkan, cocok untuk acara pagi yang tenang.", plus: ["Amplop digital"] },
+  { id: "pearl-minimal", nama: "Pearl Minimal", tags: ["Minimalis", "Modern"],   harga: 99000,  coret: 0,      warna: ["#ffffff", "#eef3f9", "#46566b"], nm: "Nadia & Raka",  tgl: "3 Oktober 2027",    desc: "Tata letak lapang dengan huruf tegas. Untuk pasangan yang suka sederhana." },
+  { id: "sage-leaf",     nama: "Sage Leaf",     tags: ["Floral", "Rustic"],      harga: 129000, coret: 0,      warna: ["#fbfdf8", "#dcebd9", "#3f5e45"], nm: "Laras & Arga",  tgl: "7 Agustus 2027",    desc: "Dedaunan hijau muda yang segar untuk pesta kebun atau akad pagi.", plus: ["Hitung mundur acara"] },
+  { id: "biru-langit",   nama: "Biru Langit",   tags: ["Minimalis", "Modern"],   harga: 119000, coret: 149000, warna: ["#ffffff", "#d9e9f7", "#2f5478"], nm: "Citra & Fajar", tgl: "15 Mei 2027",       desc: "Biru langit yang cerah dan tenang, dengan garis emas tipis.", plus: ["Amplop digital"] },
+  { id: "peach-blossom", nama: "Peach Blossom", tags: ["Floral", "Modern"],      harga: 129000, coret: 159000, warna: ["#fffaf6", "#fcd9c8", "#9a4d34"], nm: "Dewi & Yoga",   tgl: "25 Juli 2027",      desc: "Bunga persik berwarna hangat, ceria tapi tetap rapi." },
+  { id: "mint-garden",   nama: "Mint Garden",   tags: ["Minimalis", "Rustic"],   harga: 109000, coret: 0,      warna: ["#fbfffd", "#d3f0e5", "#2f6a58"], nm: "Rina & Satria", tgl: "9 Oktober 2027",    desc: "Hijau mint bersih dengan hiasan ranting tipis. Ringan dan segar." },
+  { id: "ivory-classic", nama: "Ivory Classic", tags: ["Klasik", "Elegan"],      harga: 159000, coret: 0,      warna: ["#fffef9", "#f2ead8", "#6b5530"], nm: "Putri & Hendra", tgl: "4 Desember 2027",  desc: "Gading dan emas tua dengan huruf bersambung. Terasa seperti undangan cetak yang mahal.", plus: ["Amplop digital", "Hitung mundur acara"] },
+  { id: "coral-sunrise", nama: "Coral Sunrise", tags: ["Modern", "Cerah"],       harga: 119000, coret: 0,      warna: ["#fffbf9", "#ffd0c4", "#a63f2f"], nm: "Nisa & Kevin",  tgl: "11 April 2027",     desc: "Warna koral cerah seperti matahari terbit. Penuh semangat." },
+  { id: "pastel-cloud",  nama: "Pastel Cloud",  tags: ["Minimalis", "Romantis"], harga: 99000,  coret: 129000, warna: ["#fbfdff", "#e4ecf9", "#4b5f86"], nm: "Ayu & Dika",    tgl: "27 Februari 2028",  desc: "Awan pastel yang lembut. Sederhana dan menenangkan." }
+];
+
+</script>
 <script>
 "use strict";
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -668,8 +751,9 @@ const ic=n=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const byId=id=>THEMES.find(t=>t.id===id),dur=id=>DURASI.find(d=>d.id===id)||DURASI[0];
 const harga=(t,d)=>t.harga+d.tambah;
 const waUrl=x=>`https://wa.me/${CONFIG.wa}?text=`+encodeURIComponent(x);
-const waTema=(t,d)=>waUrl(`Halo Min ${CONFIG.brand}, saya berminat sama tema yang ini deh "${t.nama}" masa aktif ${d.label} (${rp(harga(t,d))}). Tolong info langkah selanjutnya biar saya bisa pesan dong Min.`);
-const demoUrl=t=>t.demo?`${t.demo}${t.demo.includes("?")?"&":"?"}demo=1`:`undangan-template/index.html?tema=${t.id}`;
+const waTema=(t,d)=>waUrl(`Halo ${CONFIG.brand}, saya tertarik dengan tema "${t.nama}" masa aktif ${d.label} (${rp(harga(t,d)+extra())}).${optTeks()}\nMohon info langkah selanjutnya.`);
+const DEMOMAP={"cinema-lantern": "https://claude.ai/artifact/1Zc7o3hpHyUicggntLhNQM", "jogja-klasik": "https://claude.ai/artifact/8pTuAa6tP1TX8saXgp9pYA", "vintage-old-money": "https://claude.ai/artifact/28NmqeZqXipqnPkJDyY7iq", "petal-romantis": "https://claude.ai/artifact/SGhwu4eDMUYyohNNf3KM4R", "krem-melati": "https://claude.ai/artifact/3ckLdVJDQPXDKibo7vaqdW", "bright-simple": "https://claude.ai/artifact/H9gXdv5cZ9Y6TPP7zBGzCS"};
+const demoUrl=t=>DEMOMAP[t.id]||`https://claude.ai/artifact/7NJE9mrEJsfBsmBQTWoNXX#${t.id}`;
 const tagsHtml=t=>t.tags.map(x=>`<span class="tag">${x}</span>`).join("");
 const thumb=t=>`<div class="thumb" style="--a:${t.warna[0]};--b:${t.warna[1]};--c:${t.warna[2]}"><img src="assets/themes/${t.id}.jpg" alt="Pratinjau tema ${t.nama}" loading="lazy" onload="this.parentElement.classList.add('has')" onerror="this.remove()"><div class="in"><small>The Wedding of</small><h3>${t.nm}</h3><span>${t.tgl}</span></div></div>`;
 
@@ -689,7 +773,7 @@ document.addEventListener("click",e=>{
 
 /* Teks toko */
 $("#wl-about").textContent=CONFIG.tentang;$("#foot-about").textContent=CONFIG.tentang;
-$("#wa-custom").href=waUrl(`Halo Min ${CONFIG.brand}, saya mau tanya-tanya nieh soal undangan dengan desain custom.`);
+$("#wa-custom").href=waUrl(`Halo ${CONFIG.brand}, saya mau tanya soal undangan dengan desain custom.`);
 
 /* Katalog, favorit, pencarian */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
@@ -703,7 +787,7 @@ const card=(t,i)=>`<article class="item rv" style="--i:${i%6}"><button class="fa
 function renderGrid(){
   const ql=query.trim().toLowerCase();
   const list=THEMES.filter(t=>(tag==="Semua"||(tag==="Favorit"?favs.has(t.id):t.tags.includes(tag)))&&(!ql||(t.nama+" "+t.tags.join(" ")+" "+t.desc).toLowerCase().includes(ql)));
-  $("#grid").innerHTML=list.length?list.map(card).join(""):`<p class="empty">Aduh masih kosong nieh, belum ada desain yang cocok. Coba kata kunci atau filter lainnya yaa.</p>`;
+  $("#grid").innerHTML=list.length?list.map(card).join(""):`<p class="empty">Belum ada desain yang cocok. Coba kata kunci atau filter lain.</p>`;
   $("#kinfo").textContent=ql?`${list.length} hasil untuk "${query}".`:`${list.length} desain.`;
   $$(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.t===tag));
   watch();
@@ -750,7 +834,7 @@ function openPv(id){
   cur=byId(id);
   live=false;$("#pv-note").hidden=true;$("#pv-live").textContent="Pratinjau langsung di sini";$("#pv-thumb").innerHTML=thumb(cur);$("#pv-tags").innerHTML=tagsHtml(cur);
   $("#pv-name").textContent=cur.nama;$("#pv-desc").textContent=cur.desc;
-  $("#pv-feat").innerHTML=[...BASE,...(cur.plus||[])].map((f,k)=>`<li style="--k:${k}">${ic("check")}${f}</li>`).join("");
+  $("#pv-feat").innerHTML=(cur.fitur||[...BASE,...(cur.plus||[])]).map((f,k)=>`<li style="--k:${k}">${ic("check")}${f}</li>`).join("");
   $("#pv-demo").href=demoUrl(cur);paintPv();
   if(!dlg.open)openDlg(dlg);
 }
@@ -762,18 +846,88 @@ $("#pv-live").addEventListener("click",()=>{
 dlg.addEventListener("close",()=>{if(live){live=false;$("#pv-thumb").innerHTML=""}});
 $("#pv-form").addEventListener("click",()=>{const id=cur.id;closeDlg(dlg);setTimeout(()=>{setMode("form",id,cd);location.hash="pesan"},340)});
 
- /* Keranjang */
+/* Paket, add-on, musik, ilustrasi */
+const ADA_PAKET=typeof PAKET!=="undefined";
+const PK=ADA_PAKET?PAKET:[{id:"dasar",nama:"Dasar",tambah:0,fitur:[],termasuk:[]}];
+const AD=typeof ADDONS!=="undefined"?ADDONS:[],MS=typeof MUSIK!=="undefined"?MUSIK:[],ILL=typeof ILUSTRASI!=="undefined"?ILUSTRASI:{};
+let opt={paket:PK[0].id,addons:[],musik:""};
+try{Object.assign(opt,JSON.parse(localStorage.getItem("opsi")||"{}"))}catch{}
+if(!PK.some(p=>p.id===opt.paket))opt.paket=PK[0].id;
+opt.addons=(Array.isArray(opt.addons)?opt.addons:[]).filter(a=>AD.some(x=>x.id===a));
+if(opt.musik!=="sendiri"&&!MS.some(m=>m.id===opt.musik))opt.musik="";
+const saveOpt=()=>{try{localStorage.setItem("opsi",JSON.stringify(opt))}catch{}};
+const paket=()=>PK.find(p=>p.id===opt.paket);
+const termasuk=id=>(paket().termasuk||[]).includes(id);
+const dipilih=()=>AD.filter(a=>termasuk(a.id)||opt.addons.includes(a.id));
+const extra=()=>(paket().tambah||0)+AD.filter(a=>opt.addons.includes(a.id)&&!termasuk(a.id)).reduce((s,a)=>s+a.harga,0);
+const musikNama=()=>opt.musik==="sendiri"?"Lagu sendiri (file dikirim lewat WhatsApp)":(MS.find(m=>m.id===opt.musik)||{}).nama||"";
+const optCatatan=()=>!ADA_PAKET?"":["Paket: "+paket().nama,dipilih().length?"Add-on: "+dipilih().map(a=>a.nama).join(", "):"",musikNama()?"Musik: "+musikNama():""].filter(Boolean).join("; ");
+const optTeks=()=>optCatatan()?"\n"+optCatatan().split("; ").join("\n"):"";
+function syncOpsi(){
+  $("#psum").textContent=rp(extra());
+  $("#plist").textContent=["Paket "+paket().nama,...dipilih().map(a=>a.nama),musikNama()].filter(Boolean).join(", ");
+  const c=$("#copt");if(c){c.textContent=optCatatan();c.parentElement.hidden=!ADA_PAKET}
+}
+let playing=null,au=null,ac=null,synthT=0;
+const POLA={lembut:{bpm:72,n:[60,64,67,72,71,67,64,67,57,60,64,69,67,64,60,64]},romantis:{bpm:66,n:[57,64,69,72,71,69,64,60,53,60,65,69,67,65,60,57]},ceria:{bpm:112,n:[67,71,74,79,76,74,71,74,72,76,79,84,81,79,76,72]}};
+function stopMusik(){if(au){au.pause();au=null}clearTimeout(synthT);if(ac){ac.close();ac=null}playing=null}
+function synth(nama){
+  const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C();const P=POLA[nama]||POLA.lembut,step=60/P.bpm/2;let i=0;
+  const tick=()=>{if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.value=440*Math.pow(2,(P.n[i++%P.n.length]-69)/12);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+step*2.2);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+step*2.3);synthT=setTimeout(tick,step*1000)};
+  tick();
+}
+function renderMusik(){
+  const items=[{id:"",nama:"Tanpa musik",mood:"Undangan hening"},...MS,...(AD.some(a=>a.id==="lagu")?[{id:"sendiri",nama:"Lagu sendiri",mood:"Kirim file MP3 lewat WhatsApp"}]:[])];
+  $("#ms").innerHTML=items.map(m=>`<li class="msc${opt.musik===m.id?" on":""}${playing===m.id?" main":""}"><button type="button" class="pl" data-play="${m.id}" ${m.file||m.synth?"":"disabled"} aria-label="Dengarkan ${m.nama}">${playing===m.id?"&#10074;&#10074;":"&#9654;"}</button><label><input type="radio" name="mus" value="${m.id}" ${opt.musik===m.id?"checked":""}><span><b>${m.nama}</b><small>${m.mood||""}</small></span></label><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></li>`).join("");
+}
+function playMusik(id){
+  if(playing===id){stopMusik();renderMusik();return}
+  stopMusik();const m=MS.find(x=>x.id===id);if(!m)return;playing=id;$("#ms-note").textContent="";
+  const cadangan=()=>{if(playing!==id)return;au=null;if(m.synth){synth(m.synth);$("#ms-note").textContent="Ini nada contoh. File lagunya belum dipasang."}else{playing=null;$("#ms-note").textContent="File musik belum tersedia."}renderMusik()};
+  if(m.file){au=new Audio(m.file);au.loop=true;au.play().catch(cadangan)}else cadangan();
+  renderMusik();
+}
+function renderPaket(){
+  $("#pk").innerHTML=PK.map(p=>`<button type="button" class="pkc${p.id===opt.paket?" on":""}" role="radio" aria-checked="${p.id===opt.paket}" data-pk="${p.id}">${p.unggulan?'<span class="badge">Paling dipilih</span>':""}<h4>${p.nama}</h4><p class="pr">${p.tambah?"+"+rp(p.tambah):"Sesuai harga tema"}</p><p class="kt">${p.ket||""}</p><ul>${p.fitur.map(f=>`<li>${ic("check")}${f}</li>`).join("")}</ul><span class="sel">${p.id===opt.paket?"Dipilih":"Pilih paket"}</span></button>`).join("");
+  $("#ad").innerHTML=AD.map(a=>{const inc=termasuk(a.id),on=inc||opt.addons.includes(a.id);return `<label class="adc${on?" on":""}"><span><input type="checkbox" data-ad="${a.id}" ${on?"checked":""} ${inc?"disabled":""}><span class="sw" aria-hidden="true" style="display:block"></span></span><span><b>${a.nama}</b><small>${a.ket}</small></span><em>${inc?"Termasuk paket":"+"+rp(a.harga)}</em></label>`}).join("");
+  renderMusik();syncOpsi();
+}
+const segarkan=()=>{saveOpt();renderPaket();if(typeof renderCart==="function")renderCart();syncChat()};
+$("#v-paket").addEventListener("click",e=>{const p=e.target.closest("[data-pk]");if(p){opt.paket=p.dataset.pk;segarkan();return}const m=e.target.closest("[data-play]");if(m)playMusik(m.dataset.play)});
+$("#v-paket").addEventListener("change",e=>{
+  const a=e.target.closest("[data-ad]");
+  if(a){const id=a.dataset.ad;opt.addons=opt.addons.filter(x=>x!==id);if(a.checked)opt.addons.push(id);if(id==="lagu"){if(a.checked)opt.musik="sendiri";else if(opt.musik==="sendiri")opt.musik=""}segarkan();return}
+  if(e.target.name==="mus"){opt.musik=e.target.value;opt.addons=opt.addons.filter(x=>x!=="lagu");if(opt.musik==="sendiri")opt.addons.push("lagu");segarkan()}
+});
+addEventListener("hashchange",()=>{if(location.hash!=="#paket"&&playing!==null){stopMusik();renderMusik()}});
+
+/* Galeri ilustrasi di pop-up desain */
+let ill=false,ix=0;
+function showIll(){
+  const list=ILL[cur.id],it=list[ix];
+  $("#pv-thumb").innerHTML=`<div class="ilv"><div class="ilm" style="background:${it.bg||"#fff"}"><img src="${it.img}" alt="${it.nama}"></div><p class="ilc">${it.nama}</p><div class="ilt">${list.map((x,i)=>`<button type="button" data-il="${i}" class="${i===ix?"on":""}" style="background:${x.bg||"#fff"}" aria-label="${x.nama}"><img src="${x.img}" alt=""></button>`).join("")}</div></div>`;
+}
+const labelIll=()=>{const n=(ILL[cur.id]||[]).length,b=$("#pv-ill");b.hidden=!n;b.textContent=ill?"Kembali ke gambar":`Lihat ilustrasi (${n})`};
+const infoOpsi=()=>{$("#pv-opt").textContent=ADA_PAKET&&extra()?`Dengan paket dan add-on pilihanmu: ${rp(harga(cur,dur(cd))+extra())}`:""};
+const _opi=openPv;openPv=id=>{_opi(id);ill=false;labelIll();infoOpsi()};
+$("#pv-dur").addEventListener("click",()=>{if(cur)infoOpsi()});
+$("#pv-ill").addEventListener("click",()=>{ill=!ill;live=false;$("#pv-note").hidden=true;$("#pv-live").textContent="Pratinjau langsung di sini";if(ill){ix=0;showIll()}else $("#pv-thumb").innerHTML=thumb(cur);labelIll()});
+$("#pv-live").addEventListener("click",()=>{ill=false;labelIll()});
+$("#pv-thumb").addEventListener("click",e=>{const b=e.target.closest("[data-il]");if(b){ix=+b.dataset.il;showIll()}});
+
+/* Keranjang */
 let cart=[];try{cart=JSON.parse(localStorage.getItem("cart")||"[]").filter(x=>byId(x.id))}catch{}
 const saveCart=()=>{try{localStorage.setItem("cart",JSON.stringify(cart))}catch{}};
-const line=x=>{const t=byId(x.id),d=dur(x.d);return {t,d,p:harga(t,d)}};
+const line=x=>{const t=byId(x.id),d=dur(x.d);return {t,d,p:harga(t,d)+extra()}};
 const total=()=>cart.reduce((s,x)=>s+line(x).p,0);
-const cartText=()=>`Halo ${CONFIG.brand}, saya mau pesan ${cart.length} undangan:\n`+cart.map((x,i)=>{const l=line(x);return `${i+1}. ${l.t.nama}, masa aktif ${l.d.label} (${rp(l.p)})`}).join("\n")+`\nTotal: ${rp(total())}`;
+const cartText=()=>`Halo ${CONFIG.brand}, saya mau pesan ${cart.length} undangan:\n`+cart.map((x,i)=>{const l=line(x);return `${i+1}. ${l.t.nama}, masa aktif ${l.d.label} (${rp(l.p)})`}).join("\n")+`\nTotal: ${rp(total())}`+optTeks();
 function markAdd(){$$("[data-add]").forEach(b=>{const on=cart.some(x=>x.id===b.dataset.add);b.classList.toggle("ok",on);b.textContent=on?"\u2713":"+"})}
 function syncPvCart(){const b=$("#pv-cart");if(!b||!cur)return;const on=cart.some(x=>x.id===cur.id);b.classList.toggle("ok",on);b.textContent=on?"Sudah di keranjang":"Tambah ke keranjang"}
 function renderCart(){
   const n=cart.length;$("#cc").textContent=n;$("#cartbtn").dataset.n=n;$("#cart-sub").textContent=n?`${n} desain`:"Belum ada desain";
   $("#cl").innerHTML=n?cart.map((x,i)=>{const {t,d,p}=line(x);return `<li class="ci" style="animation-delay:${i*50}ms"><span class="cth" style="background:linear-gradient(160deg,${t.warna[0]},${t.warna[1]})"></span><div><b>${t.nama}</b><small>${t.tags.join(", ")}</small><br><select data-cd="${t.id}" aria-label="Masa aktif ${t.nama}">${DURASI.map(o=>`<option value="${o.id}"${o.id===d.id?" selected":""}>${o.label}</option>`).join("")}</select></div><div class="cp2"><b>${rp(p)}</b><button class="rm" data-rm="${t.id}" aria-label="Hapus ${t.nama}">&times;</button></div></li>`}).join(""):`<li class="cempty">Keranjang masih kosong.<br><button class="btn go" type="button" data-cgo>Lihat katalog<span class="ar">${ic("arrow")}</span></button></li>`;
-  $("#ctot").textContent=rp(total());$("#cft").hidden=!n;$("#cwa").href=n?waUrl(cartText()):"#";markAdd();syncPvCart();
+  $("#ctot").textContent=rp(total());syncOpsi();$("#cft").hidden=!n;$("#cwa").href=n?waUrl(cartText()):"#";markAdd();syncPvCart();
 }
 let tt;function toast(msg,act){let e=$("#toast");if(!e){e=document.createElement("div");e.id="toast";e.setAttribute("role","status");document.body.append(e)}e.textContent=msg;if(act){const b=document.createElement("button");b.type="button";b.textContent=act.t;b.onclick=()=>{act.f();e.classList.remove("on")};e.append(b)}e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),3200)}
 const openCart=()=>{if(!$("#cart").open)openDlg($("#cart"))};
@@ -807,7 +961,7 @@ $("#cform").addEventListener("submit",async e=>{
   btn.disabled=true;st.textContent="Mengirim pesanan...";const base=Date.now().toString(36)+Math.random().toString(36).slice(2,6),n=cart.length;
   try{
     for(const x of [...cart]){const l=line(x);
-      const r=await fetch(CONFIG.formEndpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({rid:base+"-"+x.id,nama:f.nama,wa:f.wa,tema:l.t.nama,durasi:l.d.label,harga:l.p,tanggal:f.tanggal,catatan:(f.catatan||"")+(n>1?` [paket ${n} desain]`:"")})});
+      const r=await fetch(CONFIG.formEndpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({rid:base+"-"+x.id,nama:f.nama,wa:f.wa,tema:l.t.nama,durasi:l.d.label,harga:l.p,tanggal:f.tanggal,catatan:[f.catatan,optCatatan(),n>1?`[${n} desain]`:""].filter(Boolean).join(" | ")})});
       const j=await r.json();if(!j.ok)throw new Error(j.error||"Server menolak pesanan");
       cart=cart.filter(i=>i!==x);saveCart();renderCart();
     }
@@ -816,6 +970,8 @@ $("#cform").addEventListener("submit",async e=>{
   btn.disabled=false;
 });
 renderCart();
+renderPaket();
+
 /* Masa aktif */
 $("#plans").innerHTML=DURASI.map((d,i)=>`<li class="plan rv" style="--i:${i}"><h3>${d.label}</h3><p class="hari">Aktif ${d.hari} hari</p><p>${d.ket}</p><strong>${d.tambah?"Tambah "+rp(d.tambah):"Termasuk di harga tema"}</strong></li>`).join("");
 
@@ -839,16 +995,16 @@ syncChat();
 $("#p-form").addEventListener("submit",async e=>{
   e.preventDefault();
   const f=Object.fromEntries(new FormData(e.target)),t=byId(f.tema),d=dur(f.durasi),st=$("#status");
-  const txt=`Halo Min ${CONFIG.brand}, saya ingin memesan nieh, mohon dibantu yaa.\nNama: ${f.nama}\nWhatsApp: ${f.wa}\nTema: ${t.nama}\nMasa aktif: ${d.label}\nTotal: ${rp(harga(t,d))}\nTanggal acara: ${f.tanggal}\nCatatan: ${f.catatan||"-"}`;
+  const txt=`Halo ${CONFIG.brand}, saya ingin memesan.\nNama: ${f.nama}\nWhatsApp: ${f.wa}\nTema: ${t.nama}\nMasa aktif: ${d.label}\nTotal: ${rp(harga(t,d)+extra())}${optTeks()}\nTanggal acara: ${f.tanggal}\nCatatan: ${f.catatan||"-"}`;
   if(CONFIG.formEndpoint){
     const btn=e.target.querySelector("[type=submit]");btn.disabled=true;st.textContent="Mengirim pesanan...";
     const rid=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
     try{
       /* text/plain = "simple request": tidak memicu preflight CORS yang tidak dilayani Apps Script. Tanpa "action" = pesanan dari form publik */
       const r=await fetch(CONFIG.formEndpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
-        body:JSON.stringify({rid,nama:f.nama,wa:f.wa,tema:t.nama,durasi:d.label,harga:harga(t,d),tanggal:f.tanggal,catatan:f.catatan||""})});
+        body:JSON.stringify({rid,nama:f.nama,wa:f.wa,tema:t.nama,durasi:d.label,harga:harga(t,d)+extra(),tanggal:f.tanggal,catatan:[f.catatan,optCatatan()].filter(Boolean).join(" | ")})});
       const j=await r.json();if(!j.ok)throw new Error(j.error||"Server menolak pesanan");
-      st.textContent="Pesanan terkirim, yeayy. Kami akan segera menghubungi Anda lewat WhatsApp.";e.target.reset();
+      st.textContent="Pesanan terkirim. Kami akan menghubungi Anda lewat WhatsApp.";e.target.reset();
     }catch(err){
       console.error("Pesanan gagal dikirim:",err);
       st.textContent="Pesanan belum terkirim ("+err.message+"). ";
@@ -862,7 +1018,6 @@ $("#p-form").addEventListener("submit",async e=>{
 });
 
 /* Menu aktif + sapaan awal */
-/* Animasi tambahan */
 /* Animasi tambahan: progres gulir, idle daun & teh, parallax halus, kemiringan kartu */
 const prog=$("#prog");
 addEventListener("scroll",()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/((h.scrollHeight-h.clientHeight)||1)*100)+"%"},{passive:true});
@@ -885,7 +1040,7 @@ if(!still){
 }
 
 /* Perpindahan halaman dengan tirai */
-const VIEWS=["beranda","katalog","cara","masa-aktif","pesan"],TITLES={beranda:"Beranda",katalog:"Katalog desain",cara:"Cara kerja","masa-aktif":"Masa aktif",pesan:"Pesan undangan"};
+const VIEWS=["beranda","katalog","paket","cara","masa-aktif","pesan"],TITLES={beranda:"Beranda",katalog:"Katalog desain",paket:"Paket dan add-on",cara:"Cara kerja","masa-aktif":"Masa aktif",pesan:"Pesan undangan"};
 const ind=$("#ind");let curV=null,busy=false;
 function moveInd(){const a=$("#nav a[aria-current=true]");if(!a)return;ind.style.width=a.offsetWidth+"px";ind.style.height=a.offsetHeight+"px";ind.style.transform=`translate(${a.offsetLeft}px,${a.offsetTop}px)`}
 function paint(id){
@@ -897,7 +1052,7 @@ function paint(id){
   moveInd();
   if(first)requestAnimationFrame(()=>requestAnimationFrame(()=>{ind.style.transition=""}));
   scrollTo({top:0,behavior:"instant"});curV=id;
-  document.title=(id==="beranda"?"":TITLES[id]+" | ")+"InviTea";
+  document.title=(id==="beranda"?"":TITLES[id]+" | ")+"Undangan Bahagia";
 }
 function route(){
   const h=location.hash.slice(1),id=VIEWS.includes(h)?h:"beranda";
