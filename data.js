@@ -11,12 +11,6 @@ const CONFIG = {
   tentang: "InviTea adalah studio undangan pernikahan digital. Pilih desain, kirimkan data Anda, dan undangan siap dibagikan ke semua tamu lewat satu tautan."
 };
 
-// --- Mulai kode fitur baru ---
-  document.addEventListener('DOMContentLoaded', () => {
-    // ... (lihat invitea_merged_script.js untuk implementasi lengkap magnetic, ticker, musik, bundling, add-ons, dialog
-  ilustrasi) ...
-  });
-  // --- Akhir kode fitur baru ---
 
 /* 2. MASA AKTIF (lama undangan tayang di internet)
    harga tema = harga untuk paket pertama. "tambah" = biaya tambahan paket lain. */
