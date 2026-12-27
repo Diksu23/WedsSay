@@ -443,6 +443,48 @@ dialog.drawer[open]{display:flex}dialog.drawer.on{transform:none}
   </div>
 </header>
 
+ <!-- ===== VIEW BARU: EKSTRA ===== -->
+  <section class="view view-ekstra" id="v-ekstra" hidden><div class="wrap">
+    <div class="sec-head rv"><p class="eb">Personalisasi</p><h2>Musik, bundling, dan add-ons</h2><p>Atur musik latar
+  undanganmu, pilih paket bundling, dan tambahkan add-on favoritmu. Semua pilihan otomatis ikut ke pesananmu.</p></div>
+
+    <!-- Musik latar -->
+    <div class="sec-head rv" style="--i:1"><h2 style="font-size:clamp(1.4rem,3vw,2rem)">Musik latar</h2></div>
+    <div class="music-wrap rv" style="--i:2">
+      <label for="music-select">Pilih musik:</label>
+      <select id="music-select"></select>
+      <button class="btn ghost magnetic" id="music-play" type="button" aria-pressed="false"><svg class="i"><use
+  href="#i-music"/></svg><span>Putar cuplikan</span></button>
+      <span id="music-hint" style="font-size:.85rem;color:var(--mute)">Tanpa musik</span>
+    </div>
+
+    <!-- Bundling -->
+    <div class="sec-head rv" style="--i:3;margin-top:2.5rem"><h2 style="font-size:clamp(1.4rem,3vw,2rem)">Paket
+  bundling</h2></div>
+    <div class="addon-grid rv" style="--i:4" id="bundle-grid" role="radiogroup" aria-label="Paket bundling"></div>
+
+    <!-- Add-ons -->
+    <div class="sec-head rv" style="--i:5;margin-top:2.5rem"><h2
+  style="font-size:clamp(1.4rem,3vw,2rem)">Add-ons</h2></div>
+    <div class="addon-grid rv" style="--i:6" id="addon-grid"></div>
+    <p style="margin-top:1rem;font-weight:700;color:var(--rose-d)">Total ekstra: <span class="price-tick"
+  id="extra-total" data-start="Rp 0" data-final="Rp 0">Rp 0</span></p>
+
+    <!-- Ilustrasi -->
+    <div class="sec-head rv" style="--i:7;margin-top:2.5rem"><h2 style="font-size:clamp(1.4rem,3vw,2rem)">Ilustrasi
+  tema</h2><p>Lihat ilustrasi yang digunakan di setiap tema.</p></div>
+    <div class="illus-grid rv" style="--i:8" id="illus-grid"></div>
+  </div></section>
+
+  <!-- Dialog zoom ilustrasi -->
+  <div class="dialog-illus" id="illus-dialog" role="dialog" aria-modal="true" aria-labelledby="illus-title">
+    <div class="box" style="position:relative">
+      <button class="close" id="illus-close" aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button>
+      <h3 id="illus-title"></h3>
+      <img id="illus-big" style="width:100%;border-radius:14px" alt="">
+    </div>
+  </div>
+
 <main>
 <section class="view home" id="v-beranda">
   <div class="hb"><div class="wrap hg">
